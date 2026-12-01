@@ -15,6 +15,14 @@ public partial class AnalyticsPage : Page
         Loaded += (_, _) => _ = LoadAsync();
     }
 
+    /// <summary>The calendar's sideways scroller passes the mouse wheel on to the page.</summary>
+    private void PassWheel(object sender, System.Windows.Input.MouseWheelEventArgs e)
+    {
+        e.Handled = true;
+        var copy = new System.Windows.Input.MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta) { RoutedEvent = UIElement.MouseWheelEvent, Source = sender };
+        ((UIElement)((FrameworkElement)sender).Parent).RaiseEvent(copy);
+    }
+
     private void Refresh_Click(object sender, RoutedEventArgs e) => _ = LoadAsync();
 
     private async Task LoadAsync()
@@ -47,7 +55,7 @@ public partial class AnalyticsPage : Page
         var rated = d.Problems.Where(p => p.Rating > 0).ToList();
         if (rated.Count > 0) Tiles.Children.Add(Charts.Tile(((int)Math.Round(rated.Average(p => p.Rating))).ToString(), "Average rating", $"highest {rated.Max(p => p.Rating)}"));
 
-        CalendarHost.Content = Charts.Calendar(d.PerDay, d.Today);
+        CalendarHost.Content = Charts.Calendar(d.PerDay, d.Today, 53);
         LegendHost.Content = Charts.CalendarLegend();
 
         var running = 0;

@@ -2,7 +2,8 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-      Title="Analytics">
+      Title="Analytics"
+      ScrollViewer.CanContentScroll="False">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="28,4,28,24">
             <Grid Margin="0,0,0,14">
@@ -25,8 +26,8 @@
 
                 <ui:Card Padding="18,14" Margin="0,0,0,12">
                     <StackPanel>
-                        <ui:TextBlock FontTypography="BodyStrong" Text="Activity (last 26 weeks)" Margin="0,0,0,8" />
-                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <ui:TextBlock FontTypography="BodyStrong" Text="Activity (last 12 months)" Margin="0,0,0,8" />
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" PreviewMouseWheel="PassWheel">
                             <ContentControl x:Name="CalendarHost" />
                         </ScrollViewer>
                         <ContentControl x:Name="LegendHost" />

@@ -10,6 +10,11 @@ public partial class MainWindow : FluentWindow
     public MainWindow()
     {
         InitializeComponent();
+        // open at a comfortable size for the screen (most of the work area, not more than needed)
+        var wa = SystemParameters.WorkArea;
+        Width = Math.Min(1320, wa.Width * 0.9);
+        Height = Math.Min(900, wa.Height * 0.92);
+        // (pages set ScrollViewer.CanContentScroll="False": they scroll themselves and get the window's height)
     }
 
     private SavePage? FindSavePage()

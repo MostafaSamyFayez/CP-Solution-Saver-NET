@@ -55,6 +55,8 @@ public static class ExtraTests
                 && p.GetValueOrDefault("@cache") == "preproc" && p.GetValueOrDefault("None") == "keyword" && p.GetValueOrDefault("1.5e3") == "number", Show(p));
             var jt = CodeTokenizer.Tokenize("String a; string b;", "Java");
             Check("word lists are case-sensitive (Java String is a type, string is not)", jt.Count == 1 && jt[0].Kind == "type");
+            var crlf = KindOf("int a; // c\r\nint b;\r\n# x\r\n", "C++");
+            Check("CRLF files: a // comment stops before the line break", crlf.ContainsKey("// c"), Show(crlf));
             Check("empty code is fine", CodeTokenizer.Tokenize("", "Go").Count == 0);
             Check("unknown language uses the C++ rules", CodeTokenizer.Tokenize("int x; // c", "Pascal").Count == 2);
         });

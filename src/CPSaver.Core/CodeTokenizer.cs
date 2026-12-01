@@ -45,10 +45,10 @@ public static class CodeTokenizer
 
     private const string Num = """(?<number>\b(?:0[xX][0-9a-fA-F_']+|0[bB][01_']+|\d[\d_']*(?:\.\d*)?(?:[eE][+-]?\d+)?)[uUlLfFjJ]*\b)""";
     private const string Word = """(?<word>[A-Za-z_]\w*)(?<call>[ \t]*\()?""";
-    private const string PyComment = """(?<comment>#[^\n]*)""";
+    private const string PyComment = """(?<comment>#[^\r\n]*)""";
     private const string PyString = """(?<string>(?:[rRbBuUfF]{1,2})?(?:"{3}[\s\S]*?(?:"{3}|\z)|'{3}[\s\S]*?(?:'{3}|\z)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))""";
     private const string PyDecorator = """(?<preproc>@[A-Za-z_][\w.]*)""";
-    private const string CComment = """(?<comment>//[^\n]*|/\*[\s\S]*?(?:\*/|\z))""";
+    private const string CComment = """(?<comment>//[^\r\n]*|/\*[\s\S]*?(?:\*/|\z))""";
     private const string CPreproc = """(?<preproc>(?m:^[ \t]*#[ \t]*\w+))|(?<string>(?<=#[ \t]*include[ \t]*)<[^>\n]*>)""";
     private const string CString = """(?<string>R"([^(\s]{0,16})\([\s\S]*?\)\1"|"(?:\\.|[^"\\\n])*"?|`[^`]*`?|'(?:\\.|[^'\\\n]){0,8}')""";
 

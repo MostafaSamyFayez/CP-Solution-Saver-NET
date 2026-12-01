@@ -2,7 +2,8 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-      Title="Save solution">
+      Title="Save solution"
+      ScrollViewer.CanContentScroll="False">
     <Grid Margin="28,4,28,16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -11,21 +12,23 @@
         </Grid.RowDefinitions>
 
         <!-- header: title, stats, practice file -->
-        <Grid Grid.Row="0" Margin="0,0,0,12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel>
-                <ui:TextBlock FontTypography="Title" Text="Save an accepted solution" />
-                <ui:TextBlock x:Name="StatsText" Margin="0,2,0,0" FontTypography="Body" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text=" " />
-            </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom">
-                <ComboBox x:Name="PracticeBox" MinWidth="260" MaxWidth="420" ToolTip="The practice file to save (the one you edited last is chosen)" SelectionChanged="PracticeBox_SelectionChanged" />
-                <ui:Button x:Name="ReloadButton" Margin="8,0,0,0" Icon="{ui:SymbolIcon ArrowClockwise24}" ToolTip="Read the file again (F5)" Click="Reload_Click" />
-                <ui:Button Margin="4,0,0,0" Icon="{ui:SymbolIcon Open24}" ToolTip="Open the practice file" Click="OpenPractice_Click" />
-            </StackPanel>
-        </Grid>
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <ui:TextBlock FontTypography="Title" Text="Save an accepted solution" />
+            <ui:TextBlock x:Name="StatsText" Margin="0,2,0,10" FontTypography="Body" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text=" " TextWrapping="Wrap" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ui:TextBlock Text="Practice file" VerticalAlignment="Center" Width="110" />
+                <ComboBox Grid.Column="1" x:Name="PracticeBox" ToolTip="The practice file to save (the one you edited last is chosen)" SelectionChanged="PracticeBox_SelectionChanged" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <ui:Button x:Name="ReloadButton" Margin="8,0,0,0" Icon="{ui:SymbolIcon ArrowClockwise24}" ToolTip="Read the file again (F5)" Click="Reload_Click" />
+                    <ui:Button Margin="4,0,0,0" Icon="{ui:SymbolIcon Open24}" ToolTip="Open the practice file" Click="OpenPractice_Click" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel>
