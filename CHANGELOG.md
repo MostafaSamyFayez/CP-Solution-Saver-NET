@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.2 - 2026-12-01
+
+- Windows opened from the tray, a hotkey or the update check (update available, quick-save result ...)
+  now come to the front instead of opening behind other apps.
+- The update window shows the release notes as whole sentences.
+- winget manifest (`winget install MostafaSamyFayez.CPSolutionSaver` once it is accepted).
+
 ## 3.0.1 - 2026-12-01
 
 - Releases are now built by GitHub Actions from the public source, with SHA-256 checksums and a
