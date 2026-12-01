@@ -43,7 +43,9 @@ public static class ParityTests
                     + $" | Starred={info.Starred} | StarredSet={info.StarredSet} | LevelSet={info.LevelSet} | DateAuto={info.DateAuto}"
                     + " | Topics=" + string.Join(",", info.Topics);
                 SameText($"{name}: solution info", expInfo, gotInfo);
-                SameText($"{name}: saved file text", S(c, "FileText"), Norm(info.ToFileText()));
+                // a file without line breaks gets the system's line ending (as in 2.x): compare the text only
+                if (code.Contains('\n')) SameText($"{name}: saved file text", S(c, "FileText"), Norm(info.ToFileText()));
+                else SameText($"{name}: saved file text", Lf(S(c, "FileText")), Lf(Norm(info.ToFileText())));
             }
         });
 
