@@ -1,0 +1,10 @@
+<Page x:Class="CPSaver.App.Pages.SolvedPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="Solved problems">
+    <StackPanel Margin="32,24">
+        <ui:TextBlock FontTypography="Title" Text="Solved problems" />
+        <ui:TextBlock Margin="0,12,0,0" FontTypography="Body" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}" Text="The list of your solved problems comes in step 3." TextWrapping="Wrap" />
+    </StackPanel>
+</Page>

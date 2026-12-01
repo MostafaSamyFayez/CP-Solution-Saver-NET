@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- All of the app's logic (no UI): config, headers, saving, git, indexes, templates, report data.
+       Plain net10.0 so it builds and is tested on any OS. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>CPSaver.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Templates\*.*" LogicalName="CPSaver.Core.Templates.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

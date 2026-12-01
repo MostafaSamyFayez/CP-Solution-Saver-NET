@@ -1,0 +1,674 @@
+[
+  {
+    "Name": "aliases-crlf",
+    "Ext": ".cpp",
+    "Code": "/*\r\n * Name: Two Arrays\r\n * Link: https://codeforces.com/contest/1234/problem/a\r\n * Tags: greedy, Sortings\r\n * Rating: 1300\r\n * Time Complexity: O(n log n)\r\n * Notes: first line\r\n *   second line\r\n */\r\n\r\n#include <iostream>\r\nint main(){}\r\n",
+    "HasHeader": true,
+    "Style": "block",
+    "Prefix": "",
+    "Body": "\r\n#include <iostream>\r\nint main(){}\r\n",
+    "Newline": "\r\n",
+    "Fields": [
+      [
+        "Problem Name",
+        "Two Arrays"
+      ],
+      [
+        "Problem Link",
+        "https://codeforces.com/contest/1234/problem/a"
+      ],
+      [
+        "Topics",
+        "greedy, Sortings"
+      ],
+      [
+        "Difficulty",
+        "1300"
+      ],
+      [
+        "Time Complexity",
+        "O(n log n)"
+      ],
+      [
+        "Notes",
+        "first line\r\nsecond line"
+      ]
+    ],
+    "Info": {
+      "Name": "Two Arrays",
+      "Link": "https://codeforces.com/contest/1234/problem/a",
+      "Platform": "Codeforces",
+      "Id": "1234A",
+      "Difficulty": "1300",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [
+        "greedy",
+        "Sortings"
+      ],
+      "Notes": "first line\r\nsecond line",
+      "DateSolved": "TODAY",
+      "DateAuto": true,
+      "Key": "codeforces:1234A",
+      "FileBase": "1234A_Two_Arrays",
+      "RelPath": "Codeforces/1234A_Two_Arrays.cpp",
+      "Language": "C++",
+      "Style": "block"
+    },
+    "FileText": "/*\r\n * Problem Name: Two Arrays\r\n * Problem Link: https://codeforces.com/contest/1234/problem/a\r\n * Platform: Codeforces\r\n * Problem ID: 1234A\r\n * Difficulty: 1300\r\n * Level: Medium\r\n * Topics: greedy, Sortings\r\n * Date Solved: TODAY\r\n * Notes: first line\r\n *   second line\r\n * Time Complexity: O(n log n)\r\n */\r\n\r\n#include <iostream>\r\nint main(){}\r\n"
+  },
+  {
+    "Name": "plain-comment",
+    "Ext": ".cpp",
+    "Code": "/* just a comment */\nint main(){}",
+    "HasHeader": false,
+    "Style": "",
+    "Prefix": "",
+    "Body": "/* just a comment */\nint main(){}",
+    "Newline": "\n",
+    "Fields": [],
+    "Info": {
+      "Name": "",
+      "Link": "",
+      "Platform": "",
+      "Id": "",
+      "Difficulty": "",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [],
+      "Notes": "",
+      "DateSolved": "TODAY",
+      "DateAuto": true,
+      "Key": "",
+      "FileBase": "",
+      "RelPath": "",
+      "Language": "C++",
+      "Style": "block"
+    },
+    "FileText": "/*\n * Problem Name:\n * Problem Link:\n * Difficulty:\n * Level:\n * Topics:\n * Date Solved: TODAY\n * Notes:\n */\n\n/* just a comment */\nint main(){}"
+  },
+  {
+    "Name": "python-docstring",
+    "Ext": ".py",
+    "Code": "\"\"\"\nProblem Name: Two Sum\nProblem Link: https://leetcode.com/problems/two-sum/description/\nTopics: array\n\"\"\"\n\nimport sys\nprint(1)\n",
+    "HasHeader": true,
+    "Style": "docstring",
+    "Prefix": "",
+    "Body": "\nimport sys\nprint(1)\n",
+    "Newline": "\n",
+    "Fields": [
+      [
+        "Problem Name",
+        "Two Sum"
+      ],
+      [
+        "Problem Link",
+        "https://leetcode.com/problems/two-sum/description/"
+      ],
+      [
+        "Topics",
+        "array"
+      ]
+    ],
+    "Info": {
+      "Name": "Two Sum",
+      "Link": "https://leetcode.com/problems/two-sum/description/",
+      "Platform": "LeetCode",
+      "Id": "",
+      "Difficulty": "",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [
+        "array"
+      ],
+      "Notes": "",
+      "DateSolved": "TODAY",
+      "DateAuto": true,
+      "Key": "leetcode:two-sum",
+      "FileBase": "Two_Sum",
+      "RelPath": "LeetCode/Two_Sum.py",
+      "Language": "Python",
+      "Style": "python"
+    },
+    "FileText": "\"\"\"\nProblem Name: Two Sum\nProblem Link: https://leetcode.com/problems/two-sum/description/\nPlatform: LeetCode\nDifficulty:\nLevel:\nTopics: array\nDate Solved: TODAY\nNotes:\n\"\"\"\n\nimport sys\nprint(1)\n"
+  },
+  {
+    "Name": "python-hash",
+    "Ext": ".py",
+    "Code": "# Problem Name: Weird\n# Problem Link: https://cses.fi/problemset/task/1068\nn = int(input())\n",
+    "HasHeader": true,
+    "Style": "line",
+    "Prefix": "",
+    "Body": "n = int(input())\n",
+    "Newline": "\n",
+    "Fields": [
+      [
+        "Problem Name",
+        "Weird"
+      ],
+      [
+        "Problem Link",
+        "https://cses.fi/problemset/task/1068"
+      ]
+    ],
+    "Info": {
+      "Name": "Weird",
+      "Link": "https://cses.fi/problemset/task/1068",
+      "Platform": "CSES",
+      "Id": "1068",
+      "Difficulty": "",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [],
+      "Notes": "",
+      "DateSolved": "TODAY",
+      "DateAuto": true,
+      "Key": "cses:1068",
+      "FileBase": "1068_Weird",
+      "RelPath": "CSES/1068_Weird.py",
+      "Language": "Python",
+      "Style": "python"
+    },
+    "FileText": "\"\"\"\nProblem Name: Weird\nProblem Link: https://cses.fi/problemset/task/1068\nPlatform: CSES\nProblem ID: 1068\nDifficulty:\nLevel:\nTopics:\nDate Solved: TODAY\nNotes:\n\"\"\"\n\nn = int(input())\n"
+  },
+  {
+    "Name": "slashes-include",
+    "Ext": ".c",
+    "Code": "// Problem Name: X\n// Problem Link: https://cses.fi/problemset/task/1069\n#include <stdio.h>\nint main(){}\n",
+    "HasHeader": true,
+    "Style": "line",
+    "Prefix": "",
+    "Body": "#include <stdio.h>\nint main(){}\n",
+    "Newline": "\n",
+    "Fields": [
+      [
+        "Problem Name",
+        "X"
+      ],
+      [
+        "Problem Link",
+        "https://cses.fi/problemset/task/1069"
+      ]
+    ],
+    "Info": {
+      "Name": "X",
+      "Link": "https://cses.fi/problemset/task/1069",
+      "Platform": "CSES",
+      "Id": "1069",
+      "Difficulty": "",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [],
+      "Notes": "",
+      "DateSolved": "TODAY",
+      "DateAuto": true,
+      "Key": "cses:1069",
+      "FileBase": "1069_X",
+      "RelPath": "CSES/1069_X.c",
+      "Language": "C",
+      "Style": "block"
+    },
+    "FileText": "/*\n * Problem Name: X\n * Problem Link: https://cses.fi/problemset/task/1069\n * Platform: CSES\n * Problem ID: 1069\n * Difficulty:\n * Level:\n * Topics:\n * Date Solved: TODAY\n * Notes:\n */\n\n#include <stdio.h>\nint main(){}\n"
+  },
+  {
+    "Name": "no-header",
+    "Ext": ".cpp",
+    "Code": "#include <iostream>\nint main(){}",
+    "HasHeader": false,
+    "Style": "",
+    "Prefix": "",
+    "Body": "#include <iostream>\nint main(){}",
+    "Newline": "\n",
+    "Fields": [],
+    "Info": {
+      "Name": "",
+      "Link": "",
+      "Platform": "",
+      "Id": "",
+      "Difficulty": "",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [],
+      "Notes": "",
+      "DateSolved": "TODAY",
+      "DateAuto": true,
+      "Key": "",
+      "FileBase": "",
+      "RelPath": "",
+      "Language": "C++",
+      "Style": "block"
+    },
+    "FileText": "/*\n * Problem Name:\n * Problem Link:\n * Difficulty:\n * Level:\n * Topics:\n * Date Solved: TODAY\n * Notes:\n */\n\n#include <iostream>\nint main(){}"
+  },
+  {
+    "Name": "shebang",
+    "Ext": ".py",
+    "Code": "#!/usr/bin/env python3\n\"\"\"\nProblem Name: Shebang\nProblem Link: https://atcoder.jp/contests/abc300/tasks/abc300_a\nDifficulty: 100\n\"\"\"\nprint(2)\n",
+    "HasHeader": true,
+    "Style": "docstring",
+    "Prefix": "#!/usr/bin/env python3\n",
+    "Body": "print(2)\n",
+    "Newline": "\n",
+    "Fields": [
+      [
+        "Problem Name",
+        "Shebang"
+      ],
+      [
+        "Problem Link",
+        "https://atcoder.jp/contests/abc300/tasks/abc300_a"
+      ],
+      [
+        "Difficulty",
+        "100"
+      ]
+    ],
+    "Info": {
+      "Name": "Shebang",
+      "Link": "https://atcoder.jp/contests/abc300/tasks/abc300_a",
+      "Platform": "AtCoder",
+      "Id": "abc300_a",
+      "Difficulty": "100",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [],
+      "Notes": "",
+      "DateSolved": "TODAY",
+      "DateAuto": true,
+      "Key": "atcoder:abc300_a",
+      "FileBase": "abc300_a_Shebang",
+      "RelPath": "AtCoder/abc300_a_Shebang.py",
+      "Language": "Python",
+      "Style": "python"
+    },
+    "FileText": "#!/usr/bin/env python3\n\"\"\"\nProblem Name: Shebang\nProblem Link: https://atcoder.jp/contests/abc300/tasks/abc300_a\nPlatform: AtCoder\nProblem ID: abc300_a\nDifficulty: 100\nLevel: Easy\nTopics:\nDate Solved: TODAY\nNotes:\n\"\"\"\n\nprint(2)\n"
+  },
+  {
+    "Name": "level-as-rating",
+    "Ext": ".cpp",
+    "Code": "/*\n * Problem Name: X\n * Problem Link: https://x.com/1\n * Level: 1500\n */\n",
+    "HasHeader": true,
+    "Style": "block",
+    "Prefix": "",
+    "Body": "",
+    "Newline": "\n",
+    "Fields": [
+      [
+        "Problem Name",
+        "X"
+      ],
+      [
+        "Problem Link",
+        "https://x.com/1"
+      ],
+      [
+        "Level",
+        "1500"
+      ]
+    ],
+    "Info": {
+      "Name": "X",
+      "Link": "https://x.com/1",
+      "Platform": "Other",
+      "Id": "",
+      "Difficulty": "1500",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [],
+      "Notes": "",
+      "DateSolved": "TODAY",
+      "DateAuto": true,
+      "Key": "url:x.com/1",
+      "FileBase": "X",
+      "RelPath": "Other/X.cpp",
+      "Language": "C++",
+      "Style": "block"
+    },
+    "FileText": "/*\n * Problem Name: X\n * Problem Link: https://x.com/1\n * Platform: Other\n * Difficulty: 1500\n * Level: Medium\n * Topics:\n * Date Solved: TODAY\n * Notes:\n */\n\n"
+  },
+  {
+    "Name": "star-level-notes",
+    "Ext": ".cpp",
+    "Code": "/*\n * Problem Name: Starry | Pipe\n * Problem Link: https://cses.fi/problemset/task/1068\n * Level: medium\n * Starred: yes\n * Date Solved: 2026-02-01\n * Notes: idea one\n * Idea: continuation stays in notes\n * second line\n */\n\n\n#include <bits/stdc++.h>\nint main(){ return 0; }\n",
+    "HasHeader": true,
+    "Style": "block",
+    "Prefix": "",
+    "Body": "\n\n#include <bits/stdc++.h>\nint main(){ return 0; }\n",
+    "Newline": "\n",
+    "Fields": [
+      [
+        "Problem Name",
+        "Starry | Pipe"
+      ],
+      [
+        "Problem Link",
+        "https://cses.fi/problemset/task/1068"
+      ],
+      [
+        "Level",
+        "medium"
+      ],
+      [
+        "Starred",
+        "yes"
+      ],
+      [
+        "Date Solved",
+        "2026-02-01"
+      ],
+      [
+        "Notes",
+        "idea one\nIdea: continuation stays in notes\nsecond line"
+      ]
+    ],
+    "Info": {
+      "Name": "Starry | Pipe",
+      "Link": "https://cses.fi/problemset/task/1068",
+      "Platform": "CSES",
+      "Id": "1068",
+      "Difficulty": "",
+      "Level": "Medium",
+      "Starred": true,
+      "StarredSet": true,
+      "LevelSet": true,
+      "Topics": [],
+      "Notes": "idea one\nIdea: continuation stays in notes\nsecond line",
+      "DateSolved": "2026-02-01",
+      "DateAuto": false,
+      "Key": "cses:1068",
+      "FileBase": "1068_Starry_Pipe",
+      "RelPath": "CSES/1068_Starry_Pipe.cpp",
+      "Language": "C++",
+      "Style": "block"
+    },
+    "FileText": "/*\n * Problem Name: Starry | Pipe\n * Problem Link: https://cses.fi/problemset/task/1068\n * Platform: CSES\n * Problem ID: 1068\n * Difficulty:\n * Level: Medium\n * Topics:\n * Date Solved: 2026-02-01\n * Starred: yes\n * Notes: idea one\n *   Idea: continuation stays in notes\n *   second line\n */\n\n#include <bits/stdc++.h>\nint main(){ return 0; }\n"
+  },
+  {
+    "Name": "unknown-keys-order",
+    "Ext": ".java",
+    "Code": "/*\n * Memory: 256 MB\n * Problem Link: https://codeforces.com/gym/104114/problem/B\n * Problem Name: Gym B\n * Complexity: O(n)\n * Difficulty: Hard\n * Date Solved: 2025-12-31\n */\npublic class Main {}\n",
+    "HasHeader": true,
+    "Style": "block",
+    "Prefix": "",
+    "Body": "public class Main {}\n",
+    "Newline": "\n",
+    "Fields": [
+      [
+        "Memory",
+        "256 MB"
+      ],
+      [
+        "Problem Link",
+        "https://codeforces.com/gym/104114/problem/B"
+      ],
+      [
+        "Problem Name",
+        "Gym B"
+      ],
+      [
+        "Complexity",
+        "O(n)"
+      ],
+      [
+        "Difficulty",
+        "Hard"
+      ],
+      [
+        "Date Solved",
+        "2025-12-31"
+      ]
+    ],
+    "Info": {
+      "Name": "Gym B",
+      "Link": "https://codeforces.com/gym/104114/problem/B",
+      "Platform": "Codeforces",
+      "Id": "104114B",
+      "Difficulty": "Hard",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [],
+      "Notes": "",
+      "DateSolved": "2025-12-31",
+      "DateAuto": false,
+      "Key": "codeforces:104114B",
+      "FileBase": "104114B_Gym_B",
+      "RelPath": "Codeforces/104114B_Gym_B.java",
+      "Language": "Java",
+      "Style": "block"
+    },
+    "FileText": "/*\n * Problem Name: Gym B\n * Problem Link: https://codeforces.com/gym/104114/problem/B\n * Platform: Codeforces\n * Problem ID: 104114B\n * Difficulty: Hard\n * Level: Hard\n * Topics:\n * Date Solved: 2025-12-31\n * Notes:\n * Memory: 256 MB\n * Complexity: O(n)\n */\n\npublic class Main {}\n"
+  },
+  {
+    "Name": "leetcode-easy",
+    "Ext": ".cpp",
+    "Code": "/*\n * Problem Name: Two Sum\n * Problem Link: https://leetcode.com/problems/two-sum/\n * Difficulty: Easy\n */\nclass Solution {};\n",
+    "HasHeader": true,
+    "Style": "block",
+    "Prefix": "",
+    "Body": "class Solution {};\n",
+    "Newline": "\n",
+    "Fields": [
+      [
+        "Problem Name",
+        "Two Sum"
+      ],
+      [
+        "Problem Link",
+        "https://leetcode.com/problems/two-sum/"
+      ],
+      [
+        "Difficulty",
+        "Easy"
+      ]
+    ],
+    "Info": {
+      "Name": "Two Sum",
+      "Link": "https://leetcode.com/problems/two-sum/",
+      "Platform": "LeetCode",
+      "Id": "",
+      "Difficulty": "Easy",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [],
+      "Notes": "",
+      "DateSolved": "TODAY",
+      "DateAuto": true,
+      "Key": "leetcode:two-sum",
+      "FileBase": "Two_Sum",
+      "RelPath": "LeetCode/Two_Sum.cpp",
+      "Language": "C++",
+      "Style": "block"
+    },
+    "FileText": "/*\n * Problem Name: Two Sum\n * Problem Link: https://leetcode.com/problems/two-sum/\n * Platform: LeetCode\n * Difficulty: Easy\n * Level: Easy\n * Topics:\n * Date Solved: TODAY\n * Notes:\n */\n\nclass Solution {};\n"
+  },
+  {
+    "Name": "url-in-notes",
+    "Ext": ".cpp",
+    "Code": "/*\n * Problem Name: Url Notes\n * Problem Link: https://www.spoj.com/problems/PRIME1/\n * Notes: see\n * https://example.com/editorial\n * Topics: math; number theory, Math\n */\nint main(){}\n",
+    "HasHeader": true,
+    "Style": "block",
+    "Prefix": "",
+    "Body": "int main(){}\n",
+    "Newline": "\n",
+    "Fields": [
+      [
+        "Problem Name",
+        "Url Notes"
+      ],
+      [
+        "Problem Link",
+        "https://www.spoj.com/problems/PRIME1/"
+      ],
+      [
+        "Notes",
+        "see\nhttps://example.com/editorial"
+      ],
+      [
+        "Topics",
+        "math; number theory, Math"
+      ]
+    ],
+    "Info": {
+      "Name": "Url Notes",
+      "Link": "https://www.spoj.com/problems/PRIME1/",
+      "Platform": "SPOJ",
+      "Id": "PRIME1",
+      "Difficulty": "",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [
+        "math",
+        "number theory"
+      ],
+      "Notes": "see\nhttps://example.com/editorial",
+      "DateSolved": "TODAY",
+      "DateAuto": true,
+      "Key": "spoj:PRIME1",
+      "FileBase": "PRIME1_Url_Notes",
+      "RelPath": "SPOJ/PRIME1_Url_Notes.cpp",
+      "Language": "C++",
+      "Style": "block"
+    },
+    "FileText": "/*\n * Problem Name: Url Notes\n * Problem Link: https://www.spoj.com/problems/PRIME1/\n * Platform: SPOJ\n * Problem ID: PRIME1\n * Difficulty:\n * Level:\n * Topics: math, number theory\n * Date Solved: TODAY\n * Notes: see\n *   https://example.com/editorial\n */\n\nint main(){}\n"
+  },
+  {
+    "Name": "empty",
+    "Ext": ".cpp",
+    "Code": "",
+    "HasHeader": false,
+    "Style": "",
+    "Prefix": "",
+    "Body": "",
+    "Newline": "\n",
+    "Fields": [],
+    "Info": {
+      "Name": "",
+      "Link": "",
+      "Platform": "",
+      "Id": "",
+      "Difficulty": "",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [],
+      "Notes": "",
+      "DateSolved": "TODAY",
+      "DateAuto": true,
+      "Key": "",
+      "FileBase": "",
+      "RelPath": "",
+      "Language": "C++",
+      "Style": "block"
+    },
+    "FileText": "/*\n * Problem Name:\n * Problem Link:\n * Difficulty:\n * Level:\n * Topics:\n * Date Solved: TODAY\n * Notes:\n */\n\n"
+  },
+  {
+    "Name": "bom-tabs",
+    "Ext": ".cpp",
+    "Code": "﻿/*\n\t* Problem Name:   Tabbed   \n\t* Problem Link: https://www.codechef.com/problems/FLOW001\n\t* Platform: CodeChef\n*/\r\nint main(){}",
+    "HasHeader": true,
+    "Style": "block",
+    "Prefix": "",
+    "Body": "int main(){}",
+    "Newline": "\r\n",
+    "Fields": [
+      [
+        "Problem Name",
+        "Tabbed"
+      ],
+      [
+        "Problem Link",
+        "https://www.codechef.com/problems/FLOW001"
+      ],
+      [
+        "Platform",
+        "CodeChef"
+      ]
+    ],
+    "Info": {
+      "Name": "Tabbed",
+      "Link": "https://www.codechef.com/problems/FLOW001",
+      "Platform": "CodeChef",
+      "Id": "FLOW001",
+      "Difficulty": "",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [],
+      "Notes": "",
+      "DateSolved": "TODAY",
+      "DateAuto": true,
+      "Key": "codechef:FLOW001",
+      "FileBase": "FLOW001_Tabbed",
+      "RelPath": "CodeChef/FLOW001_Tabbed.cpp",
+      "Language": "C++",
+      "Style": "block"
+    },
+    "FileText": "/*\r\n * Problem Name: Tabbed\r\n * Problem Link: https://www.codechef.com/problems/FLOW001\r\n * Platform: CodeChef\r\n * Problem ID: FLOW001\r\n * Difficulty:\r\n * Level:\r\n * Topics:\r\n * Date Solved: TODAY\r\n * Notes:\r\n */\r\n\r\nint main(){}"
+  },
+  {
+    "Name": "unicode-name",
+    "Ext": ".cpp",
+    "Code": "/*\n * Problem Name: Résumé — Unicode’s A+B?\n * Problem Link: https://open.kattis.com/problems/hello\n */\nint main(){}\n",
+    "HasHeader": true,
+    "Style": "block",
+    "Prefix": "",
+    "Body": "int main(){}\n",
+    "Newline": "\n",
+    "Fields": [
+      [
+        "Problem Name",
+        "Résumé — Unicode’s A+B?"
+      ],
+      [
+        "Problem Link",
+        "https://open.kattis.com/problems/hello"
+      ]
+    ],
+    "Info": {
+      "Name": "Résumé — Unicode’s A+B?",
+      "Link": "https://open.kattis.com/problems/hello",
+      "Platform": "Kattis",
+      "Id": "hello",
+      "Difficulty": "",
+      "Level": "",
+      "Starred": false,
+      "StarredSet": false,
+      "LevelSet": false,
+      "Topics": [],
+      "Notes": "",
+      "DateSolved": "TODAY",
+      "DateAuto": true,
+      "Key": "kattis:hello",
+      "FileBase": "hello_Résumé_Unicodes_A_B",
+      "RelPath": "Kattis/hello_Résumé_Unicodes_A_B.cpp",
+      "Language": "C++",
+      "Style": "block"
+    },
+    "FileText": "/*\n * Problem Name: Résumé — Unicode’s A+B?\n * Problem Link: https://open.kattis.com/problems/hello\n * Platform: Kattis\n * Problem ID: hello\n * Difficulty:\n * Level:\n * Topics:\n * Date Solved: TODAY\n * Notes:\n */\n\nint main(){}\n"
+  }
+]

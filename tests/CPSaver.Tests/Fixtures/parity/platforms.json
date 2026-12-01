@@ -1,0 +1,209 @@
+[
+  {
+    "Url": "https://codeforces.com/contest/1234/problem/A",
+    "Platform": "Codeforces",
+    "Id": "1234A",
+    "Slug": "",
+    "ContestId": "1234",
+    "Index": "A",
+    "Key": "codeforces:1234A"
+  },
+  {
+    "Url": "https://codeforces.com/problemset/problem/4/A",
+    "Platform": "Codeforces",
+    "Id": "4A",
+    "Slug": "",
+    "ContestId": "4",
+    "Index": "A",
+    "Key": "codeforces:4A"
+  },
+  {
+    "Url": "http://www.codeforces.com/problemset/problem/4/a?locale=en",
+    "Platform": "Codeforces",
+    "Id": "4A",
+    "Slug": "",
+    "ContestId": "4",
+    "Index": "A",
+    "Key": "codeforces:4A"
+  },
+  {
+    "Url": "https://codeforces.com/gym/104114/problem/B",
+    "Platform": "Codeforces",
+    "Id": "104114B",
+    "Slug": "",
+    "ContestId": "104114",
+    "Index": "B",
+    "Key": "codeforces:104114B"
+  },
+  {
+    "Url": "https://codeforces.com/blog/entry/1",
+    "Platform": "Codeforces",
+    "Id": "",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "url:codeforces.com/blog/entry/1"
+  },
+  {
+    "Url": "https://leetcode.com/problems/two-sum/description/",
+    "Platform": "LeetCode",
+    "Id": "",
+    "Slug": "two-sum",
+    "ContestId": "",
+    "Index": "",
+    "Key": "leetcode:two-sum"
+  },
+  {
+    "Url": "https://leetcode.cn/problems/Two-Sum",
+    "Platform": "LeetCode",
+    "Id": "",
+    "Slug": "two-sum",
+    "ContestId": "",
+    "Index": "",
+    "Key": "leetcode:two-sum"
+  },
+  {
+    "Url": "https://atcoder.jp/contests/abc300/tasks/abc300_a",
+    "Platform": "AtCoder",
+    "Id": "abc300_a",
+    "Slug": "",
+    "ContestId": "abc300",
+    "Index": "",
+    "Key": "atcoder:abc300_a"
+  },
+  {
+    "Url": "https://cses.fi/problemset/task/1068",
+    "Platform": "CSES",
+    "Id": "1068",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "cses:1068"
+  },
+  {
+    "Url": "https://cses.fi/alon/task/1001",
+    "Platform": "CSES",
+    "Id": "1001",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "cses:1001"
+  },
+  {
+    "Url": "https://www.spoj.com/problems/prime1/",
+    "Platform": "SPOJ",
+    "Id": "PRIME1",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "spoj:PRIME1"
+  },
+  {
+    "Url": "https://www.codechef.com/START100/problems/flow001",
+    "Platform": "CodeChef",
+    "Id": "FLOW001",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "codechef:FLOW001"
+  },
+  {
+    "Url": "https://open.kattis.com/problems/Hello",
+    "Platform": "Kattis",
+    "Id": "Hello",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "kattis:hello"
+  },
+  {
+    "Url": "https://www.hackerrank.com/challenges/Solve-Me-First/problem",
+    "Platform": "HackerRank",
+    "Id": "",
+    "Slug": "Solve-Me-First",
+    "ContestId": "",
+    "Index": "",
+    "Key": "hackerrank:solve-me-first"
+  },
+  {
+    "Url": "https://vjudge.net/problem/UVA-100",
+    "Platform": "VJudge",
+    "Id": "UVA-100",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "vjudge:uva-100"
+  },
+  {
+    "Url": "https://vjudge.net/contest/1",
+    "Platform": "VJudge",
+    "Id": "",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "url:vjudge.net/contest/1"
+  },
+  {
+    "Url": "https://onlinejudge.org/index.php?x=1",
+    "Platform": "UVa",
+    "Id": "",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "url:onlinejudge.org/index.php"
+  },
+  {
+    "Url": "https://www.eolymp.com/en/problems/1",
+    "Platform": "Eolymp",
+    "Id": "1",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "url:eolymp.com/en/problems/1"
+  },
+  {
+    "Url": "https://example.com/p/7/?x=1",
+    "Platform": "Other",
+    "Id": "",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "url:example.com/p/7"
+  },
+  {
+    "Url": "http://example.com/p/7",
+    "Platform": "Other",
+    "Id": "",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "url:example.com/p/7"
+  },
+  {
+    "Url": "https://example.com/p/7/description/",
+    "Platform": "Other",
+    "Id": "",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "url:example.com/p/7"
+  },
+  {
+    "Url": "",
+    "Platform": "Other",
+    "Id": "",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": ""
+  },
+  {
+    "Url": "not a url",
+    "Platform": "Other",
+    "Id": "",
+    "Slug": "",
+    "ContestId": "",
+    "Index": "",
+    "Key": "url:not a url"
+  }
+]

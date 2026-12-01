@@ -1,0 +1,42 @@
+[
+  {
+    "Text": "Two Arrays",
+    "Safe": "Two_Arrays"
+  },
+  {
+    "Text": "A + B = C?",
+    "Safe": "A_B_C"
+  },
+  {
+    "Text": "Don't Stop",
+    "Safe": "Dont_Stop"
+  },
+  {
+    "Text": "Résumé — Unicode’s A+B?",
+    "Safe": "Résumé_Unicodes_A_B"
+  },
+  {
+    "Text": "  __x__  ",
+    "Safe": "x"
+  },
+  {
+    "Text": "a/b\\c:d*e?f\"g<h>i|j",
+    "Safe": "abcdefghij"
+  },
+  {
+    "Text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "Safe": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "Text": "1234A",
+    "Safe": "1234A"
+  },
+  {
+    "Text": "",
+    "Safe": ""
+  },
+  {
+    "Text": "C++ (hard) [v2]",
+    "Safe": "C_hard_v2"
+  }
+]

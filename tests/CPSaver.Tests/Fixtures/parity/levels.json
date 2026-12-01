@@ -1,0 +1,110 @@
+[
+  {
+    "Difficulty": "800",
+    "Level": "Easy",
+    "Rating": 800,
+    "SortKey": "100800800"
+  },
+  {
+    "Difficulty": "1199",
+    "Level": "Easy",
+    "Rating": 1199,
+    "SortKey": "1011991199"
+  },
+  {
+    "Difficulty": "1200",
+    "Level": "Medium",
+    "Rating": 1200,
+    "SortKey": "2012001200"
+  },
+  {
+    "Difficulty": "1799",
+    "Level": "Medium",
+    "Rating": 1799,
+    "SortKey": "2017991799"
+  },
+  {
+    "Difficulty": "1800",
+    "Level": "Hard",
+    "Rating": 1800,
+    "SortKey": "3018001800"
+  },
+  {
+    "Difficulty": "3500",
+    "Level": "Hard",
+    "Rating": 3500,
+    "SortKey": "3035003500"
+  },
+  {
+    "Difficulty": "Rating 1500",
+    "Level": "Medium",
+    "Rating": 1500,
+    "SortKey": "201500rating 1500"
+  },
+  {
+    "Difficulty": "r900",
+    "Level": "Easy",
+    "Rating": 900,
+    "SortKey": "100900r900"
+  },
+  {
+    "Difficulty": "rating: 2000",
+    "Level": "Hard",
+    "Rating": 2000,
+    "SortKey": "302000rating: 2000"
+  },
+  {
+    "Difficulty": "Easy",
+    "Level": "Easy",
+    "Rating": 0,
+    "SortKey": "100000easy"
+  },
+  {
+    "Difficulty": "MEDIUM",
+    "Level": "Medium",
+    "Rating": 0,
+    "SortKey": "200000medium"
+  },
+  {
+    "Difficulty": " hard ",
+    "Level": "Hard",
+    "Rating": 0,
+    "SortKey": "300000 hard "
+  },
+  {
+    "Difficulty": "beginner",
+    "Level": "Easy",
+    "Rating": 0,
+    "SortKey": "100000beginner"
+  },
+  {
+    "Difficulty": "Div2 B",
+    "Level": "",
+    "Rating": 0,
+    "SortKey": "900000div2 b"
+  },
+  {
+    "Difficulty": "",
+    "Level": "",
+    "Rating": 0,
+    "SortKey": "900000"
+  },
+  {
+    "Difficulty": "99",
+    "Level": "",
+    "Rating": 0,
+    "SortKey": "90000099"
+  },
+  {
+    "Difficulty": "12345",
+    "Level": "",
+    "Rating": 0,
+    "SortKey": "90000012345"
+  },
+  {
+    "Difficulty": "expert",
+    "Level": "Hard",
+    "Rating": 0,
+    "SortKey": "300000expert"
+  }
+]
