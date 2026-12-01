@@ -5,6 +5,9 @@ using CPSaver.Tests;
 // touches your real solutions repo, settings or GitHub.
 //   dotnet run --project tests/CPSaver.Tests            (offline)
 //   dotnet run --project tests/CPSaver.Tests -- online  (also the Codeforces/LeetCode lookups)
+//   dotnet run --project tests/CPSaver.Tests -- demo <folder>  (a demo repo + settings, see Demo.cs)
+
+if (args.Length >= 2 && args[0].Equals("demo", StringComparison.OrdinalIgnoreCase)) return Demo.Run(args[1]);
 
 var online = args.Any(a => a.Equals("online", StringComparison.OrdinalIgnoreCase) || a.Equals("--online", StringComparison.OrdinalIgnoreCase));
 var tmp = Path.Combine(Path.GetTempPath(), "cpsaver-test-" + Guid.NewGuid().ToString("N")[..8]);
