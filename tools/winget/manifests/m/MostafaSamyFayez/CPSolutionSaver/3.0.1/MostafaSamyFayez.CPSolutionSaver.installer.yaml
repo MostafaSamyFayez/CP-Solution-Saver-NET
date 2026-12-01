@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+PackageIdentifier: MostafaSamyFayez.CPSolutionSaver
+PackageVersion: 3.0.1
+InstallerType: exe
+Scope: user
+InstallModes:
+- silent
+- silentWithProgress
+InstallerSwitches:
+  Silent: --silent
+  SilentWithProgress: --silent
+UpgradeBehavior: install
+ProductCode: CPSolutionSaver
+ReleaseDate: 2026-12-01
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/MostafaSamyFayez/CP-Solution-Saver-NET/releases/download/v3.0.1/CPSolutionSaver-win-Setup.exe
+  InstallerSha256: E5CF0960A79F7652E9751372D8492D7D4BFBADEAFCF7D88C6DB8502DB0324E5F
+ManifestType: installer
+ManifestVersion: 1.9.0
