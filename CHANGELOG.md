@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.1 - 2026-12-01
+
+- Releases are now built by GitHub Actions from the public source, with SHA-256 checksums and a
+  build-provenance attestation for every download (see "Is it safe?" in the README).
+- The save button says "Save" (not "Save and push") when Push to GitHub is off.
+- New: PRIVACY.md (what the app sends where: no telemetry), SECURITY.md, CONTRIBUTING.md, issue templates.
+- README screenshots; a demo generator for trying the app without your real data
+  (`dotnet run --project tests/CPSaver.Tests -- demo <folder>`).
+
 ## 3.0.0 - 2026-12-01
 
 CP Solution Saver rewritten in C# / .NET 10 with WPF: a modern Windows 11 look, one Setup.exe,
