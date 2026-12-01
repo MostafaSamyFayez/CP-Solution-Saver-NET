@@ -44,6 +44,12 @@ public sealed class TrayIcon : IDisposable
         _icon.MouseDoubleClick += (_, e) => { if (e.Button == WinForms.MouseButtons.Left) Command?.Invoke("open"); };
     }
 
+    /// <summary>A Windows notification from the tray icon.</summary>
+    public void ShowBalloon(string title, string text, bool error = false)
+    {
+        _icon.ShowBalloonTip(6000, title, string.IsNullOrWhiteSpace(text) ? " " : text, error ? WinForms.ToolTipIcon.Error : WinForms.ToolTipIcon.Info);
+    }
+
     public void Dispose()
     {
         _icon.Visible = false;

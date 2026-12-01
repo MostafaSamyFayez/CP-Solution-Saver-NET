@@ -2,9 +2,135 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-      Title="Save a solution">
-    <StackPanel Margin="32,24">
-        <ui:TextBlock FontTypography="Title" Text="Save a solution" />
-        <ui:TextBlock Margin="0,12,0,0" FontTypography="Body" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}" Text="The save form comes in the next step." TextWrapping="Wrap" />
-    </StackPanel>
+      Title="Save solution">
+    <Grid Margin="28,4,28,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- header: title, stats, practice file -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <ui:TextBlock FontTypography="Title" Text="Save an accepted solution" />
+                <ui:TextBlock x:Name="StatsText" Margin="0,2,0,0" FontTypography="Body" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text=" " />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom">
+                <ComboBox x:Name="PracticeBox" MinWidth="260" MaxWidth="420" ToolTip="The practice file to save (the one you edited last is chosen)" SelectionChanged="PracticeBox_SelectionChanged" />
+                <ui:Button x:Name="ReloadButton" Margin="8,0,0,0" Icon="{ui:SymbolIcon ArrowClockwise24}" ToolTip="Read the file again (F5)" Click="Reload_Click" />
+                <ui:Button Margin="4,0,0,0" Icon="{ui:SymbolIcon Open24}" ToolTip="Open the practice file" Click="OpenPractice_Click" />
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <ui:InfoBar x:Name="SetupBar" Title="Finish the setup first" Severity="Warning" IsClosable="False" Margin="0,0,0,12" />
+
+                <ui:Card Padding="20,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <ui:TextBlock Grid.Row="0" Text="Problem link" VerticalAlignment="Center" />
+                        <ui:TextBox Grid.Row="0" Grid.Column="1" x:Name="LinkBox" PlaceholderText="https://codeforces.com/problemset/problem/4/A (required)" TextChanged="Field_Changed" />
+                        <ui:Button Grid.Row="0" Grid.Column="2" x:Name="LookupButton" Margin="8,0,0,0" Content="Look up online" Icon="{ui:SymbolIcon GlobeSearch24}" Click="Lookup_Click" ToolTip="Fill the name, difficulty and topics from the site (Codeforces, LeetCode, AtCoder, CSES)" />
+
+                        <ui:TextBlock Grid.Row="1" Text="Problem name" VerticalAlignment="Center" Margin="0,10,0,0" />
+                        <ui:TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" x:Name="NameBox" Margin="0,10,0,0" PlaceholderText="Watermelon" TextChanged="Field_Changed" />
+
+                        <ui:TextBlock Grid.Row="2" Text="Platform" VerticalAlignment="Center" Margin="0,10,0,0" />
+                        <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ComboBox x:Name="PlatformBox" IsEditable="True" TextBoxBase.TextChanged="Field_Changed" />
+                            <ui:TextBlock Grid.Column="1" Text="Problem ID" VerticalAlignment="Center" Margin="16,0,10,0" />
+                            <ui:TextBox Grid.Column="2" x:Name="IdBox" PlaceholderText="4A" TextChanged="Field_Changed" />
+                        </Grid>
+
+                        <ui:TextBlock Grid.Row="3" Text="Difficulty" VerticalAlignment="Center" Margin="0,10,0,0" />
+                        <Grid Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:TextBox x:Name="DifficultyBox" PlaceholderText="800 or Easy" TextChanged="Field_Changed" />
+                            <ui:TextBlock Grid.Column="1" Text="Level" VerticalAlignment="Center" Margin="16,0,10,0" />
+                            <ComboBox Grid.Column="2" x:Name="LevelBox" SelectionChanged="Level_Changed" />
+                            <ToggleButton Grid.Column="3" x:Name="StarButton" Margin="12,0,0,0" Padding="12,6" Checked="Star_Changed" Unchecked="Star_Changed" ToolTip="Star this problem (to find it again: Solved problems > Starred)">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon x:Name="StarIcon" Symbol="Star24" />
+                                    <ui:TextBlock Margin="6,0,0,0" Text="Star" />
+                                </StackPanel>
+                            </ToggleButton>
+                        </Grid>
+
+                        <ui:TextBlock Grid.Row="4" Text="Topics" VerticalAlignment="Center" Margin="0,10,0,0" />
+                        <ui:TextBox Grid.Row="4" Grid.Column="1" x:Name="TopicsBox" Margin="0,10,0,0" PlaceholderText="math, brute force" TextChanged="Field_Changed" />
+                        <ui:Button Grid.Row="4" Grid.Column="2" Margin="8,10,0,0" Content="Pick..." Icon="{ui:SymbolIcon Tag24}" Click="PickTopics_Click" />
+
+                        <ui:TextBlock Grid.Row="5" Text="Notes" VerticalAlignment="Top" Margin="0,18,0,0" />
+                        <ui:TextBox Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" x:Name="NotesBox" Margin="0,10,0,0" MinHeight="70" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" PlaceholderText="Key idea, mistakes to remember..." />
+                    </Grid>
+                </ui:Card>
+
+                <StackPanel Orientation="Horizontal" Margin="4,10,0,0">
+                    <ui:SymbolIcon Symbol="Folder24" Margin="0,0,6,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <ui:TextBlock x:Name="PathText" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text=" " />
+                </StackPanel>
+                <ui:InfoBar x:Name="SolvedBeforeBar" Severity="Informational" IsClosable="False" Margin="0,8,0,0" />
+                <CheckBox x:Name="KeepBothBox" Margin="4,4,0,0" Content="Keep both (save this one as a new _v2 file instead of updating the old one)" Visibility="Collapsed" />
+
+                <WrapPanel Margin="4,12,0,0">
+                    <CheckBox x:Name="PushBox" Content="Push to GitHub" Margin="0,0,20,4" />
+                    <CheckBox x:Name="IndexBox" Content="Update README and indexes" Margin="0,0,20,4" />
+                    <CheckBox x:Name="ResetBox" Content="Reset practice file to the template" Margin="0,0,20,4" />
+                    <CheckBox x:Name="CloseBox" Content="Close the window after saving" Margin="0,0,20,4" />
+                </WrapPanel>
+
+                <Expander x:Name="LogExpander" Header="Details" Margin="0,8,0,0">
+                    <TextBox x:Name="LogBox" IsReadOnly="True" MinHeight="90" MaxHeight="220" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Cascadia Mono, Consolas" FontSize="12" />
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- bottom bar -->
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <ui:ProgressRing x:Name="Busy" IsIndeterminate="True" Width="20" Height="20" Margin="0,0,10,0" Visibility="Collapsed" />
+                <ui:SymbolIcon x:Name="StatusIcon" Margin="0,0,8,0" Visibility="Collapsed" />
+                <ui:TextBlock x:Name="StatusText" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="560" Text="Ctrl+S saves." Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+            <ui:Button Grid.Column="1" x:Name="SaveButton" Appearance="Primary" Padding="22,8" Click="Save_Click" ToolTip="Ctrl+S">
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon Symbol="Save24" />
+                    <ui:TextBlock x:Name="SaveButtonText" Margin="8,0,0,0" Text="Save and push" />
+                </StackPanel>
+            </ui:Button>
+        </Grid>
+    </Grid>
 </Page>

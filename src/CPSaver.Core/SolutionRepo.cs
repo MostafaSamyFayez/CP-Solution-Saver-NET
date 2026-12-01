@@ -134,6 +134,12 @@ public static class SolutionRepo
         return GetAll(repoPath).Where(s => s.Key == key).ToList();
     }
 
+    /// <summary>Every topic used in the repo (lower case), most used first: for the topic picker and filters.</summary>
+    public static List<(string Topic, int Count)> AllTopics(string repoPath) =>
+        GetAll(repoPath).SelectMany(s => s.Topics.Select(t => t.ToLowerInvariant()).Distinct())
+            .GroupBy(t => t).Select(g => (g.Key, g.Count()))
+            .OrderByDescending(x => x.Item2).ThenBy(x => x.Key, StringComparer.Ordinal).ToList();
+
     private static readonly Regex VersionSuffix = new(@"_v\d+\.\w+$");
 
     /// <summary>

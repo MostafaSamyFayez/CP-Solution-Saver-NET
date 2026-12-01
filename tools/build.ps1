@@ -12,21 +12,7 @@ param([switch]$Online, [switch]$Run, [switch]$NoTests, [string]$Configuration = 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 
-function Get-Dotnet10 {
-    foreach ($d in @("$env:ProgramFiles\dotnet\dotnet.exe", "$env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe")) {
-        if (Test-Path $d) {
-            $sdks = & $d --list-sdks 2>$null
-            if (@($sdks | Where-Object { $_ -match '^1\d\.' }).Count) { return $d }
-        }
-    }
-    Write-Host 'No .NET 10 SDK found: installing one for this user (about 250 MB, once)...' -ForegroundColor Yellow
-    $dir = "$env:LOCALAPPDATA\Microsoft\dotnet"
-    $script = Join-Path $env:TEMP 'dotnet-install.ps1'
-    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-    Invoke-WebRequest -Uri 'https://dot.net/v1/dotnet-install.ps1' -OutFile $script -UseBasicParsing
-    & $script -Channel 10.0 -InstallDir $dir -NoPath
-    return "$dir\dotnet.exe"
-}
+. (Join-Path $PSScriptRoot 'common.ps1')
 
 $dotnet = Get-Dotnet10
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'

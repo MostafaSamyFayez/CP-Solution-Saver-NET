@@ -3,8 +3,97 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       Title="Analytics">
-    <StackPanel Margin="32,24">
-        <ui:TextBlock FontTypography="Title" Text="Analytics" />
-        <ui:TextBlock Margin="0,12,0,0" FontTypography="Body" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}" Text="Charts of your progress come in step 4." TextWrapping="Wrap" />
-    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,4,28,24">
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <ui:TextBlock FontTypography="Title" Text="Analytics" />
+                    <ui:TextBlock x:Name="SubText" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Your progress, read from the headers of every solution you saved." TextWrapping="Wrap" />
+                </StackPanel>
+                <ui:Button Grid.Column="1" VerticalAlignment="Bottom" Content="Refresh" Icon="{ui:SymbolIcon ArrowClockwise24}" Click="Refresh_Click" />
+            </Grid>
+
+            <ui:TextBlock x:Name="EmptyText" Visibility="Collapsed" FontTypography="Body" TextWrapping="Wrap"
+                          Text="Nothing yet: save your first solution and come back. (Analytics reads your solutions folder, chosen in Settings.)" />
+
+            <StackPanel x:Name="Content">
+                <WrapPanel x:Name="Tiles" />
+
+                <ui:Card Padding="18,14" Margin="0,0,0,12">
+                    <StackPanel>
+                        <ui:TextBlock FontTypography="BodyStrong" Text="Activity (last 26 weeks)" Margin="0,0,0,8" />
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                            <ContentControl x:Name="CalendarHost" />
+                        </ScrollViewer>
+                        <ContentControl x:Name="LegendHost" />
+                    </StackPanel>
+                </ui:Card>
+
+                <ui:Card Padding="18,14" Margin="0,0,0,12">
+                    <StackPanel>
+                        <ui:TextBlock FontTypography="BodyStrong" Text="Problems solved over time" Margin="0,0,0,10" />
+                        <ContentControl x:Name="ProgressHost" />
+                    </StackPanel>
+                </ui:Card>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <ui:Card Padding="18,14" Margin="0,0,0,12" VerticalAlignment="Stretch">
+                        <StackPanel>
+                            <ui:TextBlock FontTypography="BodyStrong" Text="By level" Margin="0,0,0,10" />
+                            <ContentControl x:Name="LevelHost" />
+                        </StackPanel>
+                    </ui:Card>
+                    <ui:Card Grid.Column="2" Padding="18,14" Margin="0,0,0,12">
+                        <StackPanel>
+                            <ui:TextBlock FontTypography="BodyStrong" Text="By platform" Margin="0,0,0,10" />
+                            <ContentControl x:Name="PlatformHost" />
+                        </StackPanel>
+                    </ui:Card>
+                </Grid>
+
+                <ui:Card Padding="18,14" Margin="0,0,0,12">
+                    <StackPanel>
+                        <ui:TextBlock FontTypography="BodyStrong" Text="By rating (Codeforces-style numbers)" Margin="0,0,0,10" />
+                        <ContentControl x:Name="RatingHost" />
+                    </StackPanel>
+                </ui:Card>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
+                    <ui:Card Padding="18,14" Margin="0,0,0,12">
+                        <StackPanel>
+                            <ui:TextBlock FontTypography="BodyStrong" Text="Top topics" Margin="0,0,0,10" />
+                            <ContentControl x:Name="TopicHost" />
+                        </StackPanel>
+                    </ui:Card>
+                    <ui:Card Grid.Column="2" Padding="18,14" Margin="0,0,0,12">
+                        <StackPanel>
+                            <ui:TextBlock FontTypography="BodyStrong" Text="Languages (solution files)" Margin="0,0,0,10" />
+                            <ContentControl x:Name="LanguageHost" />
+                        </StackPanel>
+                    </ui:Card>
+                </Grid>
+
+                <ui:Card Padding="18,14">
+                    <StackPanel>
+                        <ui:TextBlock FontTypography="BodyStrong" Text="Starred problems" Margin="0,0,0,8" />
+                        <StackPanel x:Name="StarredList" />
+                    </StackPanel>
+                </ui:Card>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
 </Page>

@@ -12,6 +12,21 @@ public partial class MainWindow : FluentWindow
         InitializeComponent();
     }
 
+    private SavePage? FindSavePage()
+    {
+        // the page shown now, if it is the save page
+        static IEnumerable<DependencyObject> Walk(DependencyObject d)
+        {
+            for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(d); i++)
+            {
+                var c = System.Windows.Media.VisualTreeHelper.GetChild(d, i);
+                yield return c;
+                foreach (var x in Walk(c)) yield return x;
+            }
+        }
+        return Walk(Nav).OfType<SavePage>().FirstOrDefault(p => p.IsVisible);
+    }
+
     /// <summary>Shows the window on a page: save, solved, analytics, templates, settings.</summary>
     public void ShowPage(string page)
     {
@@ -27,6 +42,8 @@ public partial class MainWindow : FluentWindow
         if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
         Activate();
         Topmost = true; Topmost = false;   // come to the front even when another app has the focus
+        // the save page reads the practice file again when it is opened again
+        if (type == typeof(SavePage) && FindSavePage() is SavePage sp) { sp.Reload(); return; }
         Dispatcher.BeginInvoke(() => Nav.Navigate(type));
     }
 }

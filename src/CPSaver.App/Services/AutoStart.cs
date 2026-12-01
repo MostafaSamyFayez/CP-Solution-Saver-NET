@@ -10,15 +10,29 @@ public static class AutoStart
 
     public static bool IsEnabled()
     {
-        using var k = Registry.CurrentUser.OpenSubKey(RunKey);
-        return k?.GetValue(ValueName) is string;
+        try
+        {
+            using var k = Registry.CurrentUser.OpenSubKey(RunKey);
+            return k?.GetValue(ValueName) is string;
+        }
+        catch { return false; }
     }
 
-    /// <summary>Turns starting with Windows on or off for the current exe (started hidden in the tray).</summary>
+    /// <summary>Turns starting with Windows on or off for this exe (it starts hidden in the tray).</summary>
     public static void Set(bool enabled)
     {
-        using var k = Registry.CurrentUser.CreateSubKey(RunKey);
-        if (enabled) k.SetValue(ValueName, $"\"{Environment.ProcessPath}\" --tray");
-        else k.DeleteValue(ValueName, false);
+        try
+        {
+            using var k = Registry.CurrentUser.CreateSubKey(RunKey);
+            if (enabled) k.SetValue(ValueName, $"\"{Environment.ProcessPath}\" --tray");
+            else k.DeleteValue(ValueName, false);
+        }
+        catch { /* not critical */ }
+    }
+
+    /// <summary>After an update the exe may live in a new folder: point the Run value at it (when it is on).</summary>
+    public static void RefreshPath()
+    {
+        if (IsEnabled()) Set(true);
     }
 }

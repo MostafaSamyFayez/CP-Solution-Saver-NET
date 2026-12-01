@@ -22,6 +22,7 @@ try
 {
     ParityTests.RunAll(tmp);
     CoreTests.RunAll(tmp);
+    ExtraTests.RunAll(tmp);
     if (online) OnlineTests.RunAll();
 }
 finally

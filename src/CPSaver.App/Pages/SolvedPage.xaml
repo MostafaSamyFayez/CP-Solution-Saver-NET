@@ -2,9 +2,100 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:c="clr-namespace:CPSaver.App.Controls"
       Title="Solved problems">
-    <StackPanel Margin="32,24">
-        <ui:TextBlock FontTypography="Title" Text="Solved problems" />
-        <ui:TextBlock Margin="0,12,0,0" FontTypography="Body" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}" Text="The list of your solved problems comes in step 3." TextWrapping="Wrap" />
-    </StackPanel>
+    <Grid Margin="28,4,28,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="3*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="2*" MinHeight="90" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <ui:TextBlock FontTypography="Title" Text="Solved problems" />
+                <ui:TextBlock x:Name="CountText" Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text=" " />
+            </StackPanel>
+            <ui:Button Grid.Column="1" VerticalAlignment="Bottom" Content="Refresh" Icon="{ui:SymbolIcon ArrowClockwise24}" Click="Refresh_Click" ToolTip="F5" />
+        </Grid>
+
+        <!-- search + filters -->
+        <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+            <ui:TextBox x:Name="SearchBox" Width="260" Margin="0,0,8,6" PlaceholderText="Search name, id, topic, notes (Ctrl+F)" Icon="{ui:SymbolIcon Search24}" TextChanged="Filter_Changed" />
+            <ComboBox x:Name="PlatformFilter" Width="150" Margin="0,0,8,6" SelectionChanged="Filter_Changed" ToolTip="Platform" />
+            <ComboBox x:Name="TopicFilter" Width="170" Margin="0,0,8,6" SelectionChanged="Filter_Changed" ToolTip="Topic" />
+            <ComboBox x:Name="LevelFilter" Width="140" Margin="0,0,8,6" SelectionChanged="Filter_Changed" ToolTip="Level / difficulty" />
+            <ComboBox x:Name="LanguageFilter" Width="130" Margin="0,0,8,6" SelectionChanged="Filter_Changed" ToolTip="Language" />
+            <ToggleButton x:Name="StarFilter" Margin="0,0,8,6" Padding="10,5" Checked="Filter_Changed" Unchecked="Filter_Changed" ToolTip="Starred only">
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon Symbol="Star24" Filled="True" Foreground="#E8A800" />
+                    <ui:TextBlock Margin="6,0,0,0" Text="Starred" />
+                </StackPanel>
+            </ToggleButton>
+            <ui:Button Content="Clear" Margin="0,0,8,6" Click="ClearFilters_Click" />
+        </WrapPanel>
+
+        <DataGrid Grid.Row="2" x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
+                  CanUserReorderColumns="True" CanUserResizeColumns="True" CanUserSortColumns="True" GridLinesVisibility="None"
+                  SelectionChanged="Grid_SelectionChanged" MouseDoubleClick="Grid_MouseDoubleClick" Sorting="Grid_Sorting" EnableRowVirtualization="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="#" Binding="{Binding Number}" SortMemberPath="Number" Width="52" />
+                <DataGridTextColumn Header="&#x2605;" Binding="{Binding StarText}" SortMemberPath="StarSort" Width="40">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#E8A800" /><Setter Property="HorizontalAlignment" Value="Center" /></Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" SortMemberPath="Name" Width="2*" />
+                <DataGridTextColumn Header="Platform" Binding="{Binding Platform}" Width="100" />
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80" />
+                <DataGridTextColumn Header="Difficulty" Binding="{Binding Difficulty}" SortMemberPath="DiffSort" Width="90" />
+                <DataGridTextColumn Header="Level" Binding="{Binding Level}" SortMemberPath="LevelSort" Width="80" />
+                <DataGridTextColumn Header="Topics" Binding="{Binding Topics}" Width="2*" />
+                <DataGridTextColumn Header="Language" Binding="{Binding Language}" Width="85" />
+                <DataGridTextColumn Header="Solved" Binding="{Binding DateSolved}" SortMemberPath="DateSort" Width="95" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="3" Margin="0,10,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ui:TextBlock x:Name="PreviewTitle" FontTypography="BodyStrong" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                          Text="Select a problem to preview its solution (double-click to open it in a bigger window)." />
+            <ui:TextBlock Grid.Column="1" x:Name="PreviewPath" VerticalAlignment="Center" FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="" />
+        </Grid>
+        <Border Grid.Row="4" BorderThickness="1" CornerRadius="6" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" ClipToBounds="True">
+            <c:CodeEditor x:Name="Preview" IsReadOnly="True" />
+        </Border>
+
+        <!-- actions -->
+        <Grid Grid.Row="5" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <WrapPanel>
+                <ui:Button x:Name="LoadButton" Appearance="Success" Content="Load into practice file" Icon="{ui:SymbolIcon DocumentArrowLeft24}" Margin="0,0,8,6" Click="Load_Click"
+                           ToolTip="Put this solution back into your practice file to review it (asks first; your file is backed up)" />
+                <ui:Button Content="View code" Icon="{ui:SymbolIcon Code24}" Margin="0,0,8,6" Click="View_Click" ToolTip="Double-click or Enter" />
+                <ui:Button x:Name="StarButton" Content="Star" Icon="{ui:SymbolIcon Star24}" Margin="0,0,8,6" Click="Star_Click" />
+                <ui:Button Content="Problem page" Icon="{ui:SymbolIcon Globe24}" Margin="0,0,8,6" Click="OpenLink_Click" />
+                <ui:Button Content="Open file" Icon="{ui:SymbolIcon Open24}" Margin="0,0,8,6" Click="OpenFile_Click" />
+                <ui:Button x:Name="GitHubButton" Content="On GitHub" Icon="{ui:SymbolIcon Link24}" Margin="0,0,8,6" Click="GitHub_Click" />
+                <ui:Button Content="Rebuild index" Icon="{ui:SymbolIcon ArrowSync24}" Margin="0,0,8,6" Click="Rebuild_Click" ToolTip="Regenerate README progress and Index/ from all solution files" />
+            </WrapPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,6,0,0">
+                <ui:ProgressRing x:Name="Busy" IsIndeterminate="True" Width="18" Height="18" Margin="0,0,8,0" Visibility="Collapsed" />
+                <ui:TextBlock x:Name="StatusText" MaxWidth="380" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="" />
+            </StackPanel>
+        </Grid>
+    </Grid>
 </Page>

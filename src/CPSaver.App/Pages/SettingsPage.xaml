@@ -3,8 +3,119 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       Title="Settings">
-    <StackPanel Margin="32,24">
-        <ui:TextBlock FontTypography="Title" Text="Settings" />
-        <ui:TextBlock Margin="0,12,0,0" FontTypography="Body" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}" Text="Settings come in step 2." TextWrapping="Wrap" />
-    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,4,28,24" MaxWidth="980">
+            <ui:TextBlock FontTypography="Title" Text="Settings" />
+            <ui:TextBlock Margin="0,2,0,14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Changes are saved right away." />
+
+            <!-- practice files -->
+            <ui:TextBlock FontTypography="BodyStrong" Text="Practice files" Margin="0,0,0,6" />
+            <ui:Card Padding="16,14">
+                <StackPanel>
+                    <ui:TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  Text="The file you write solutions in, one per language (main.cpp, main.py ...). The one you saved last is the one that gets saved." />
+                    <ListBox x:Name="PracticeList" Margin="0,10,0,0" MinHeight="40" MaxHeight="150" />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <ui:Button Content="Add..." Icon="{ui:SymbolIcon Add24}" Click="AddPractice_Click" />
+                        <ui:Button Content="Create new..." Icon="{ui:SymbolIcon DocumentAdd24}" Margin="8,0,0,0" Click="CreatePractice_Click" ToolTip="Create a new practice file from a template" />
+                        <ui:Button Content="Remove" Icon="{ui:SymbolIcon Delete24}" Margin="8,0,0,0" Click="RemovePractice_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </ui:Card>
+
+            <!-- solutions repo -->
+            <ui:TextBlock FontTypography="BodyStrong" Text="Solutions folder (git repository)" Margin="0,18,0,6" />
+            <ui:Card Padding="16,14">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ui:TextBox x:Name="RepoBox" IsReadOnly="True" PlaceholderText="Choose a folder (an empty folder becomes a new repo)" />
+                        <ui:Button Grid.Column="1" Margin="8,0,0,0" Content="Browse..." Icon="{ui:SymbolIcon FolderOpen24}" Click="BrowseRepo_Click" />
+                    </Grid>
+                    <ui:TextBlock x:Name="RepoStatus" Margin="2,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text=" " />
+                    <WrapPanel Margin="0,10,0,0">
+                        <ui:Button x:Name="CreateGhButton" Content="Create a GitHub repo for it..." Icon="{ui:SymbolIcon CloudAdd24}" Margin="0,0,8,6" Click="CreateGitHub_Click" />
+                        <ui:Button x:Name="ConnectGhButton" Content="Connect to an existing GitHub repo..." Icon="{ui:SymbolIcon Link24}" Margin="0,0,8,6" Click="ConnectGitHub_Click" />
+                        <ui:Button Content="Clone from GitHub..." Icon="{ui:SymbolIcon CloudArrowDown24}" Margin="0,0,8,6" Click="Clone_Click" />
+                        <ui:Button Content="Open folder" Icon="{ui:SymbolIcon Folder24}" Margin="0,0,8,6" Click="OpenRepo_Click" />
+                        <ui:Button x:Name="OpenGhButton" Content="Open on GitHub" Icon="{ui:SymbolIcon Globe24}" Margin="0,0,8,6" Click="OpenGitHub_Click" />
+                    </WrapPanel>
+                </StackPanel>
+            </ui:Card>
+
+            <!-- saving -->
+            <ui:TextBlock FontTypography="BodyStrong" Text="Saving" Margin="0,18,0,6" />
+            <ui:Card Padding="16,10">
+                <StackPanel>
+                    <CheckBox x:Name="AutoFetchBox" Content="Look up the problem name, difficulty and topics online (Codeforces, LeetCode, AtCoder, CSES)" Margin="0,4" Click="Option_Changed" />
+                    <CheckBox x:Name="PushBox" Content="Push to GitHub after saving" Margin="0,4" Click="Option_Changed" />
+                    <CheckBox x:Name="IndexBox" Content="Update the README progress and the indexes (by platform, topic, difficulty)" Margin="0,4" Click="Option_Changed" />
+                    <CheckBox x:Name="ResetBox" Content="Reset the practice file to its template after a successful save" Margin="0,4" Click="Option_Changed" />
+                    <CheckBox x:Name="CloseBox" Content="Close the window after saving" Margin="0,4" Click="Option_Changed" />
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,4">
+                        <ui:TextBlock Text="Quick save (Ctrl+Alt+Shift+F) shows its result as" VerticalAlignment="Center" />
+                        <ComboBox x:Name="NotifyBox" Margin="10,0,0,0" MinWidth="230" SelectionChanged="Option_Changed">
+                            <ComboBoxItem Content="a message in the middle of the screen" Tag="dialog" />
+                            <ComboBoxItem Content="a Windows notification" Tag="notification" />
+                        </ComboBox>
+                    </StackPanel>
+                </StackPanel>
+            </ui:Card>
+
+            <!-- levels -->
+            <ui:TextBlock FontTypography="BodyStrong" Text="Levels" Margin="0,18,0,6" />
+            <ui:Card Padding="16,12">
+                <StackPanel>
+                    <ui:TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  Text="Numeric ratings (Codeforces style) are grouped into Easy / Medium / Hard. LeetCode's words, and a Level you choose, are used as they are." />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <ui:TextBlock Text="Medium from rating" VerticalAlignment="Center" />
+                        <ui:NumberBox x:Name="MediumBox" Margin="10,0,24,0" Width="140" Minimum="100" Maximum="4000" SmallChange="100" MaxDecimalPlaces="0" ValueChanged="Levels_Changed" />
+                        <ui:TextBlock Text="Hard from rating" VerticalAlignment="Center" />
+                        <ui:NumberBox x:Name="HardBox" Margin="10,0,0,0" Width="140" Minimum="100" Maximum="4000" SmallChange="100" MaxDecimalPlaces="0" ValueChanged="Levels_Changed" />
+                    </StackPanel>
+                </StackPanel>
+            </ui:Card>
+
+            <!-- app -->
+            <ui:TextBlock FontTypography="BodyStrong" Text="App" Margin="0,18,0,6" />
+            <ui:Card Padding="16,12">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:TextBlock Text="Theme" VerticalAlignment="Center" Width="150" />
+                        <ComboBox x:Name="ThemeBox" MinWidth="200" SelectionChanged="Theme_Changed">
+                            <ComboBoxItem Content="Same as Windows" Tag="System" />
+                            <ComboBoxItem Content="Light" Tag="Light" />
+                            <ComboBoxItem Content="Dark" Tag="Dark" />
+                        </ComboBox>
+                    </StackPanel>
+                    <CheckBox x:Name="StartupBox" Content="Start with Windows (in the tray, so the hotkeys work)" Margin="0,12,0,4" Click="Startup_Changed" />
+                    <CheckBox x:Name="AutoUpdateBox" Content="Check for new versions automatically (asks before updating)" Margin="0,4" Click="Option_Changed" />
+                    <WrapPanel Margin="0,10,0,0">
+                        <ui:Button Content="Check for updates" Icon="{ui:SymbolIcon ArrowSync24}" Margin="0,0,8,6" Click="CheckUpdates_Click" />
+                        <ui:Button Content="Git name and email..." Icon="{ui:SymbolIcon Person24}" Margin="0,0,8,6" Click="GitIdentity_Click" />
+                        <ui:Button Content="How to use" Icon="{ui:SymbolIcon QuestionCircle24}" Margin="0,0,8,6" Click="Tour_Click" />
+                        <ui:Button Content="Open data folder" Icon="{ui:SymbolIcon FolderOpen24}" Margin="0,0,8,6" Click="DataFolder_Click" ToolTip="Settings, templates, backups and logs" />
+                    </WrapPanel>
+                    <ui:TextBlock x:Name="VersionText" Margin="2,8,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text=" " />
+                </StackPanel>
+            </ui:Card>
+
+            <ui:TextBlock FontTypography="BodyStrong" Text="Uninstall" Margin="0,18,0,6" />
+            <ui:Card Padding="16,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ui:TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  Text="Removes CP Solution Saver from this PC (also possible from Windows Settings > Apps). Your solutions repo is never touched; you choose whether to keep your settings." />
+                    <ui:Button Grid.Column="1" Margin="12,0,0,0" Content="Uninstall..." Icon="{ui:SymbolIcon Delete24}" Click="Uninstall_Click" />
+                </Grid>
+            </ui:Card>
+        </StackPanel>
+    </ScrollViewer>
 </Page>
