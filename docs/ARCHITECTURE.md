@@ -100,9 +100,12 @@ Hotkeys: Ctrl+Alt+Shift+S (save), +F (quick save), +B (solved problems).
 
 ## Install, update, uninstall (Velopack)
 
-- `tools/release.ps1`: tests, `dotnet publish` self-contained win-x64, `vpk pack` (Setup.exe, full +
-  delta update packages, portable zip, release notes from CHANGELOG), `vpk upload github` (release `v<version>`).
-  Bump `<Version>` in `Directory.Build.props` and add a CHANGELOG section first.
+- `tools/release.ps1` on a PC checks the CHANGELOG, tags `v<version>` and pushes the tag.
+  `.github/workflows/release.yml` then runs the same script on a clean Windows runner: tests,
+  `dotnet publish` self-contained win-x64, `vpk pack` (Setup.exe, full + delta update packages,
+  portable zip, release notes from CHANGELOG), `vpk upload github`; then `SHA256SUMS.txt` and a
+  build-provenance attestation. `-NoUpload` builds locally only; `-Local` publishes from the PC.
+- `.github/workflows/ci.yml` builds and tests every push and pull request.
 - Setup.exe installs to `%LOCALAPPDATA%\CPSolutionSaver` (per user, no admin), with Start Menu and
   desktop shortcuts and an entry in Windows' Installed apps.
 - The installed app checks `GithubSource(RepoUrl)` (`AppInfo.UpdateCheckDue`: every 12 hours, when on)

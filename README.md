@@ -3,6 +3,11 @@
 [![Download for Windows](https://img.shields.io/badge/Download-Setup.exe%20for%20Windows-0078D4?style=for-the-badge&logo=windows)](https://github.com/MostafaSamyFayez/CP-Solution-Saver-NET/releases/latest/download/CPSolutionSaver-win-Setup.exe)
 &nbsp; [All releases](https://github.com/MostafaSamyFayez/CP-Solution-Saver-NET/releases)
 
+[![Latest release](https://img.shields.io/github/v/release/MostafaSamyFayez/CP-Solution-Saver-NET)](https://github.com/MostafaSamyFayez/CP-Solution-Saver-NET/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/MostafaSamyFayez/CP-Solution-Saver-NET/total)](https://github.com/MostafaSamyFayez/CP-Solution-Saver-NET/releases)
+[![Build and test](https://github.com/MostafaSamyFayez/CP-Solution-Saver-NET/actions/workflows/ci.yml/badge.svg)](https://github.com/MostafaSamyFayez/CP-Solution-Saver-NET/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Save every accepted competitive-programming solution to your Git / GitHub solutions repo with **one
 keystroke**. The problem's name, link, difficulty and topics go into a clean header, the file goes to
 `Platform/Id_Name.ext`, your README progress and indexes are updated, and it is committed and pushed.
@@ -12,8 +17,9 @@ keystroke**. The problem's name, link, difficulty and topics go into a clean hea
 
 1. **[Download CPSolutionSaver-win-Setup.exe](https://github.com/MostafaSamyFayez/CP-Solution-Saver-NET/releases/latest/download/CPSolutionSaver-win-Setup.exe)** and run it.
    It installs in a few seconds for your Windows user: no admin rights, nothing else to install.
-2. Windows may say *"Windows protected your PC"* (the app is new and not code-signed): click
-   **More info > Run anyway**.
+2. Windows may say *"Windows protected your PC"*: the app is new and not code-signed yet, so Windows
+   does not know it. Click **More info > Run anyway**. (Want to check the file first? See
+   [Is it safe?](#is-it-safe))
 3. The app opens with a short tour and the setup: choose your practice file (main.cpp, main.py ...)
    and your solutions folder. Done: it lives in the tray next to the clock and starts with Windows.
 
@@ -78,6 +84,18 @@ counts too).
 - **GitHub from the app**: create a repo, connect an existing one, or clone yours on a new PC.
 - C++, C, Python, Java, C#, JavaScript, Kotlin, Go, Rust. Light and dark theme.
 
+## Is it safe?
+
+- **Open source** (MIT): everything the app does is in this repository.
+- **Built by GitHub, not on a personal PC**: every release is built by
+  [GitHub Actions](.github/workflows/release.yml) from the tagged source, with SHA-256 checksums
+  (`SHA256SUMS.txt` in each release) and a build-provenance attestation you can verify:
+  `gh attestation verify CPSolutionSaver-win-Setup.exe --repo MostafaSamyFayez/CP-Solution-Saver-NET`
+- **No telemetry, no account**: it only talks to the problem sites (to look up names and difficulty)
+  and to GitHub (updates, your own repo). Details: [PRIVACY.md](PRIVACY.md).
+- **No admin rights**: it installs for your user only.
+- Security problems: [SECURITY.md](SECURITY.md). Code signing: [CODE_SIGNING.md](CODE_SIGNING.md).
+
 ## For developers
 
 C# / .NET 10, WPF with [WPF-UI](https://github.com/lepoco/wpfui) (Fluent design),
@@ -86,7 +104,8 @@ C# / .NET 10, WPF with [WPF-UI](https://github.com/lepoco/wpfui) (Fluent design)
 
 - Build and test: `powershell -ExecutionPolicy Bypass -File tools\build.ps1` (`-Run` starts the app).
   It installs a private .NET 10 SDK if you do not have one.
-- Release: `tools\release.ps1` (tests, self-contained build, Setup.exe, GitHub release).
+- Release: bump the version, add a CHANGELOG section, run `tools\release.ps1`: it pushes a tag and
+  GitHub Actions tests, builds Setup.exe and publishes the release. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - Open `CPSaver.sln` in Visual Studio 2026, VS Code (C# Dev Kit) or Rider.
 - Architecture, files and how saving works: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 

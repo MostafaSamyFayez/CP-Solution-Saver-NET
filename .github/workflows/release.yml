@@ -1,0 +1,61 @@
+name: Release
+
+# Runs when a version tag (v3.0.1 ...) is pushed: `tools\release.ps1` on a PC does that.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write       # create the GitHub release
+  id-token: write       # build-provenance attestation
+  attestations: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Git identity for the tests
+        run: |
+          git config --global user.name "CI"
+          git config --global user.email "ci@example.com"
+
+      - name: Tag matches the version
+        shell: pwsh
+        run: |
+          $ver = ([xml](Get-Content Directory.Build.props -Raw)).Project.PropertyGroup.Version
+          if ("${{ github.ref_type }}" -eq 'tag' -and "${{ github.ref_name }}" -ne "v$ver") {
+            throw "Tag ${{ github.ref_name }} does not match <Version>$ver</Version> in Directory.Build.props"
+          }
+          "VERSION=$ver" >> $env:GITHUB_ENV
+
+      - name: Test, build, pack and publish (tools/release.ps1)
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./tools/release.ps1
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem artifacts/Releases -File | Where-Object { $_.Name -like '*Setup.exe' -or $_.Name -like '*Portable.zip' -or $_.Name -like "*$env:VERSION*.nupkg" }
+          $lines = $files | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name }
+          $lines | Set-Content -Encoding ascii artifacts/Releases/SHA256SUMS.txt
+          $lines
+
+      - name: Build provenance attestation
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            artifacts/Releases/*Setup.exe
+            artifacts/Releases/*Portable.zip
+            artifacts/Releases/*.nupkg
+
+      - name: Add checksums to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "v${{ env.VERSION }}" artifacts/Releases/SHA256SUMS.txt --clobber

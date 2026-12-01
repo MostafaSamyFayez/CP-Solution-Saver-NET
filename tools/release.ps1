@@ -3,6 +3,11 @@
     Builds a release of CP Solution Saver and publishes it on GitHub (for maintainers).
 
 .DESCRIPTION
+    Normally this only tags the current commit (v<version>) and pushes the tag: GitHub Actions
+    (.github/workflows/release.yml) then runs this same script on a clean Windows machine, so every
+    release is built from the public code, with checksums and a build-provenance attestation.
+
+    On GitHub Actions, or with -Local on your PC:
     1. runs the tests
     2. publishes a self-contained win-x64 build (users need no .NET and no admin rights)
     3. packs it with Velopack: Setup.exe, the update packages (full + delta) and a portable zip
@@ -11,10 +16,11 @@
     The version comes from Directory.Build.props. Uses Git's GitHub sign-in (never printed).
 
 .EXAMPLE
-    powershell -ExecutionPolicy Bypass -File tools\release.ps1             # build + publish
+    powershell -ExecutionPolicy Bypass -File tools\release.ps1             # tag + push: GitHub builds and publishes
     powershell -ExecutionPolicy Bypass -File tools\release.ps1 -NoUpload   # only build Setup.exe into artifacts\Releases
+    powershell -ExecutionPolicy Bypass -File tools\release.ps1 -Local      # build and publish from this PC
 #>
-param([switch]$NoUpload, [switch]$SkipTests)
+param([switch]$NoUpload, [switch]$SkipTests, [switch]$Local)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 . (Join-Path $PSScriptRoot 'common.ps1')
@@ -29,6 +35,24 @@ $art = Join-Path $root 'artifacts'
 $publish = Join-Path $art 'publish'
 $releases = Join-Path $art 'Releases'
 Write-Host "CP Solution Saver $ver" -ForegroundColor Cyan
+$onCi = $env:GITHUB_ACTIONS -eq 'true'
+
+# 0. default on a PC: tag and push, GitHub Actions does the rest
+if (-not $onCi -and -not $Local -and -not $NoUpload) {
+    $dirty = & git -C $root status --porcelain
+    if ($dirty) { throw 'Commit your changes first (git status is not clean).' }
+    $cl0 = Get-Content -LiteralPath (Join-Path $root 'CHANGELOG.md') -Raw
+    if ($cl0 -notmatch "(?m)^## $([regex]::Escape($ver))\b") { throw "Add a '## $ver' section to CHANGELOG.md first." }
+    if (& git -C $root tag --list "v$ver") { throw "Tag v$ver already exists: bump <Version> in Directory.Build.props." }
+    & git -C $root push origin HEAD
+    if ($LASTEXITCODE -ne 0) { throw 'git push failed.' }
+    & git -C $root tag -a "v$ver" -m "CP Solution Saver $ver"
+    & git -C $root push origin "v$ver"
+    if ($LASTEXITCODE -ne 0) { throw 'Pushing the tag failed.' }
+    Write-Host "Pushed v$ver. GitHub is building the release (about 10 minutes):" -ForegroundColor Green
+    Write-Host "  $repoUrl/actions"
+    return
+}
 
 # 1. tests
 if (-not $SkipTests) {
@@ -52,7 +76,7 @@ if (Test-Path $releases) { Remove-Item $releases -Recurse -Force }   # start cle
 New-Item -ItemType Directory -Force -Path $releases | Out-Null
 $token = $null
 if (-not $NoUpload) {
-    $token = Get-GitHubToken
+    $token = if ($env:GITHUB_TOKEN) { $env:GITHUB_TOKEN } else { Get-GitHubToken }
     if (-not $token) { throw 'No GitHub sign-in found in Git. Run "git push" once to sign in, then try again.' }
     # the previous release, so this one gets a small delta update package
     & $vpk download github --repoUrl $repoUrl --token $token -o $releases 2>&1 | Out-Host

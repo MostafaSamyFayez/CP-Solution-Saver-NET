@@ -1,0 +1,41 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the save form (Ctrl+Alt+Shift+S)
+        2. ...
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Settings shows it (for example 3.0.1)
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+  - type: textarea
+    id: header
+    attributes:
+      label: The header of your practice file (if it is about saving)
+      render: cpp
+  - type: textarea
+    id: log
+    attributes:
+      label: errors.log
+      description: The last lines of %APPDATA%\CPSolutionSaver\errors.log, if there is one
+      render: text
