@@ -53,6 +53,7 @@ public partial class SavePage : Page
             IndexBox.IsChecked = Cfg.UpdateIndexes;
             ResetBox.IsChecked = Cfg.ResetAfterSave;
             CloseBox.IsChecked = Cfg.CloseAfterSave;
+            UpdateSaveLabel();
             Levels.UseConfig(Cfg);
             ShowStats();
 
@@ -359,4 +360,8 @@ public partial class SavePage : Page
     }
 
     private void ClearStatus() => SetStatus(Cfg.PushAfterSave ? "Ctrl+S saves and pushes." : "Ctrl+S saves.", null);
+
+    void UpdateSaveLabel() => SaveButtonText.Text = PushBox.IsChecked == true ? "Save and push" : "Save";
+
+    void PushBox_Changed(object sender, RoutedEventArgs e) => UpdateSaveLabel();
 }

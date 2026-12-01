@@ -105,7 +105,7 @@
                 <CheckBox x:Name="KeepBothBox" Margin="4,4,0,0" Content="Keep both (save this one as a new _v2 file instead of updating the old one)" Visibility="Collapsed" />
 
                 <WrapPanel Margin="4,12,0,0">
-                    <CheckBox x:Name="PushBox" Content="Push to GitHub" Margin="0,0,20,4" />
+                    <CheckBox x:Name="PushBox" Content="Push to GitHub" Margin="0,0,20,4" Checked="PushBox_Changed" Unchecked="PushBox_Changed" />
                     <CheckBox x:Name="IndexBox" Content="Update README and indexes" Margin="0,0,20,4" />
                     <CheckBox x:Name="ResetBox" Content="Reset practice file to the template" Margin="0,0,20,4" />
                     <CheckBox x:Name="CloseBox" Content="Close the window after saving" Margin="0,0,20,4" />

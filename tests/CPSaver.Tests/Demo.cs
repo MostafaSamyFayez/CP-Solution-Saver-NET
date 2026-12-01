@@ -5,7 +5,7 @@ namespace CPSaver.Tests;
 /// <summary>
 /// Makes a demo setup (for screenshots and for trying the app without touching your real data):
 ///   dotnet run --project tests/CPSaver.Tests -- demo C:\temp\cp-demo
-/// creates C:\temp\cp-demo\repo (about 40 saved solutions over the last months), \practice\main.cpp and
+/// creates C:\temp\cp-demo\repo (about 60 saved solutions over the last months), \practice\main.cpp and
 /// \data\config.json. Then start the app with  set CPSAVER_DATA_DIR=C:\temp\cp-demo\data
 /// </summary>
 public static class Demo
@@ -27,6 +27,30 @@ public static class Demo
         new("Missing Number", "https://cses.fi/problemset/task/1083", "", "Introductory Problems"),
         new("Football", "https://codeforces.com/problemset/problem/96/A", "900", "implementation, strings"),
         new("Climbing Stairs", "https://leetcode.com/problems/climbing-stairs/", "Easy", "Math, Dynamic Programming, Memoization"),
+        new("Next Round", "https://codeforces.com/problemset/problem/158/A", "800", "implementation"),
+        new("Beautiful Matrix", "https://codeforces.com/problemset/problem/263/A", "800", "implementation"),
+        new("Best Time to Buy and Sell Stock", "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/", "Easy", "Array, Dynamic Programming"),
+        new("Helpful Maths", "https://codeforces.com/problemset/problem/339/A", "800", "greedy, implementation, sortings, strings"),
+        new("Petya and Strings", "https://codeforces.com/problemset/problem/112/A", "800", "implementation, strings"),
+        new("Contains Duplicate", "https://leetcode.com/problems/contains-duplicate/", "Easy", "Array, Hash Table, Sorting", ".py"),
+        new("Young Physicist", "https://codeforces.com/problemset/problem/69/A", "1000", "implementation, math"),
+        new("Twins", "https://codeforces.com/problemset/problem/160/A", "900", "greedy, sortings"),
+        new("Reverse Linked List", "https://leetcode.com/problems/reverse-linked-list/", "Easy", "Linked List, Recursion"),
+        new("Soldier and Bananas", "https://codeforces.com/problemset/problem/546/A", "800", "brute force, implementation, math"),
+        new("Sereja and Dima", "https://codeforces.com/problemset/problem/381/A", "800", "greedy, implementation, two pointers"),
+        new("Apartments", "https://cses.fi/problemset/task/1084", "", "Sorting and Searching"),
+        new("Worms", "https://codeforces.com/problemset/problem/474/B", "1200", "binary search, implementation"),
+        new("Group Anagrams", "https://leetcode.com/problems/group-anagrams/", "Medium", "Array, Hash Table, String, Sorting"),
+        new("Vanya and Lanterns", "https://codeforces.com/problemset/problem/492/B", "1200", "binary search, implementation, math, sortings"),
+        new("3Sum", "https://leetcode.com/problems/3sum/", "Medium", "Array, Two Pointers, Sorting"),
+        new("Restaurant Customers", "https://cses.fi/problemset/task/1619", "", "Sorting and Searching"),
+        new("Pair of Topics", "https://codeforces.com/problemset/problem/1324/D", "1400", "binary search, data structures, sortings, two pointers"),
+        new("Course Schedule", "https://leetcode.com/problems/course-schedule/", "Medium", "Depth-First Search, Breadth-First Search, Graph, Topological Sort", ".cpp", true),
+        new("Maximum Median", "https://codeforces.com/problemset/problem/1201/C", "1400", "binary search, greedy, math, sortings"),
+        new("Counting Rooms", "https://cses.fi/problemset/task/1192", "", "Graph Algorithms"),
+        new("Longest Increasing Subsequence", "https://leetcode.com/problems/longest-increasing-subsequence/", "Medium", "Array, Binary Search, Dynamic Programming"),
+        new("Given Length and Sum of Digits...", "https://codeforces.com/problemset/problem/489/C", "1400", "dp, greedy, implementation"),
+        new("Merge k Sorted Lists", "https://leetcode.com/problems/merge-k-sorted-lists/", "Hard", "Linked List, Divide and Conquer, Heap (Priority Queue), Merge Sort"),
         new("Interesting drink", "https://codeforces.com/problemset/problem/706/B", "1100", "binary search, dp, implementation"),
         new("Shift only", "https://atcoder.jp/contests/abc081/tasks/abc081_b", "", "implementation", ".py"),
         new("Divisibility Problem", "https://codeforces.com/problemset/problem/1328/A", "800", "math"),
@@ -102,15 +126,22 @@ public static class Demo
         Git.Run(repo, "config", "user.name", "Demo User");
         Git.Run(repo, "config", "user.email", "demo@example.com");
 
-        // spread over the last ~10 months, busier lately, a few days with two problems
+        // dates: the last 10 days in a row (a streak), busy recent weeks, sparser earlier months
         var rnd = new Random(7);
         var today = DateTime.Today;
-        var day = today.AddDays(-300);
-        var gap = (300.0 - 6) / Problems.Length;
-        foreach (var p in Problems)
+        var n = Problems.Length;
+        var dates = new DateTime[n];
+        int[] recent = { 0, 1, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9 };          // days ago, newest first
+        for (int k = 0; k < n; k++)
         {
-            day = day.AddDays(Math.Max(0, (int)Math.Round(gap * (0.4 + rnd.NextDouble() * 1.2))));
-            if (day > today) day = today;
+            int ago = k < recent.Length ? recent[k]
+                : 12 + (int)Math.Round(Math.Pow((k - recent.Length + rnd.NextDouble()) / (n - recent.Length), 1.6) * 320);
+            dates[n - 1 - k] = today.AddDays(-ago);
+        }
+        for (int i = 0; i < n; i++)
+        {
+            var p = Problems[i];
+            var day = dates[i];
             var py = p.Ext == ".py";
             var lines = new List<string>
             {
