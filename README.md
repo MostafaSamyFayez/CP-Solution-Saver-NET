@@ -12,6 +12,8 @@ Save every accepted competitive-programming solution to your Git / GitHub soluti
 keystroke**. The problem's name, link, difficulty and topics go into a clean header, the file goes to
 `Platform/Id_Name.ext`, your README progress and indexes are updated, and it is committed and pushed.
 
+![The save form](docs/screenshot-save.png)
+
 
 ## Install
 
@@ -67,6 +69,8 @@ Search, filter (platform, topic, level, language, starred), sort by any column, 
 double-click to read the code with syntax colouring, and load a solution back into your practice
 file to review it (your current file is backed up first).
 
+![Solved problems](docs/screenshot-solved.png)
+
 
 ### Analytics
 
@@ -74,12 +78,14 @@ Totals, streaks, a 12-month activity calendar, problems over time, and breakdown
 platform, topic and language, all read from your saved solutions (so everything you solved before
 counts too).
 
+![Analytics](docs/screenshot-analytics.png)
+
 
 ### More
 
 - **Levels** Easy / Medium / Hard: LeetCode's words, your own choice, or the rating (cut-offs in Settings).
 - **Stars** and **numbering** (#1 = the first problem you solved).
-- **Templates** per language (C++, C, Python ...), with a coloured editor.
+- **Templates** per language (C++, C, Python ...), with a coloured editor ([screenshot](docs/screenshot-templates.png)).
 - Your solutions repo gets a **README progress section** and indexes **by platform, topic and difficulty**.
 - **GitHub from the app**: create a repo, connect an existing one, or clone yours on a new PC.
 - C++, C, Python, Java, C#, JavaScript, Kotlin, Go, Rust. Light and dark theme.
