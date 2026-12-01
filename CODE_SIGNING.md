@@ -13,7 +13,8 @@ SHA-256 checksums and a build-provenance attestation (see [SECURITY.md](SECURITY
 
 | Role | Who |
 |---|---|
-| Committers and reviewers | [Mostafa Sami Fayez](https://github.com/MostafaSamyFayez) |
+| Authors (change the source code) | [Mostafa Sami Fayez](https://github.com/MostafaSamyFayez) |
+| Reviewers (review every change from others, such as pull requests) | [Mostafa Sami Fayez](https://github.com/MostafaSamyFayez) |
 | Approvers (approve each signing request) | [Mostafa Sami Fayez](https://github.com/MostafaSamyFayez) |
 
 All team members use multi-factor authentication on GitHub (and SignPath).
@@ -26,4 +27,7 @@ Velopack) are shipped as their authors published them and are not signed with th
 
 ## Privacy
 
-The app sends no telemetry. The network requests it makes are listed in [PRIVACY.md](PRIVACY.md).
+This program will not transfer any information to other networked systems unless specifically requested
+by the user or the person installing or operating it: it looks up a problem on its judge's site when you
+save it, checks GitHub for updates (can be turned off), and pushes to the Git repository you chose.
+Details: [PRIVACY.md](PRIVACY.md).

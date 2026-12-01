@@ -100,7 +100,7 @@ counts too).
 - **No telemetry, no account**: it only talks to the problem sites (to look up names and difficulty)
   and to GitHub (updates, your own repo). Details: [PRIVACY.md](PRIVACY.md).
 - **No admin rights**: it installs for your user only.
-- Security problems: [SECURITY.md](SECURITY.md). Code signing: [CODE_SIGNING.md](CODE_SIGNING.md).
+- Security problems: [SECURITY.md](SECURITY.md). [Code signing policy](CODE_SIGNING.md).
 
 ## For developers
 

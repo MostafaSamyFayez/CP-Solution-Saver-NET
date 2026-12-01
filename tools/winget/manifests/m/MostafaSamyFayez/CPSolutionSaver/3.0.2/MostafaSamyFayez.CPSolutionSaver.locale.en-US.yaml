@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
 PackageIdentifier: MostafaSamyFayez.CPSolutionSaver
-PackageVersion: 3.0.1
+PackageVersion: 3.0.2
 PackageLocale: en-US
 Publisher: Mostafa Sami Fayez
 PublisherUrl: https://github.com/MostafaSamyFayez
@@ -27,6 +27,6 @@ Tags:
 - git
 - github
 - productivity
-ReleaseNotesUrl: https://github.com/MostafaSamyFayez/CP-Solution-Saver-NET/releases/tag/v3.0.1
+ReleaseNotesUrl: https://github.com/MostafaSamyFayez/CP-Solution-Saver-NET/releases/tag/v3.0.2
 ManifestType: defaultLocale
 ManifestVersion: 1.9.0

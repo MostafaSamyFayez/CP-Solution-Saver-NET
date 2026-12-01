@@ -87,6 +87,7 @@ $notes = Join-Path $art 'release-notes.md'
 $cl = Get-Content -LiteralPath (Join-Path $root 'CHANGELOG.md') -Raw
 $m = [regex]::Match($cl, "(?ms)^## $([regex]::Escape($ver))[^\n]*\n(.*?)(?=^## |\z)")
 $text = if ($m.Success) { $m.Groups[1].Value.Trim() } else { "CP Solution Saver $ver" }
+$text += "`n`n---`nBuilt by GitHub Actions from the tagged source; checksums in SHA256SUMS.txt. [Code signing policy]($repoUrl/blob/main/CODE_SIGNING.md) - [Privacy]($repoUrl/blob/main/PRIVACY.md)"
 [IO.File]::WriteAllText($notes, $text, (New-Object System.Text.UTF8Encoding($false)))
 
 & $vpk pack --packId $packId --packVersion $ver --runtime win-x64 --packDir $publish --mainExe 'CPSolutionSaver.exe' `
