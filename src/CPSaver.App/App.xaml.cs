@@ -48,12 +48,13 @@ public partial class App : Application
         if (Updater.IsInstalled) AutoStart.Set(Config.StartWithWindows);
 
         // version 2 (PowerShell) uses the same hotkeys: offer to remove it first (settings are shared and kept)
-        if (AppInfo.LegacyInstallDir() is not null &&
-            await Ui.ConfirmAsync("Remove the old version?",
-                "CP Solution Saver 2 (the PowerShell version) is still installed. It uses the same hotkeys.\n\nRemove it now? Your settings, templates and solutions are kept and used by this version.",
-                "Remove version 2", "Keep it"))
+        if (AppInfo.LegacyInstallDir() is not null && !Config.KeepLegacyVersion)
         {
-            await Task.Run(Updater.RemoveLegacyVersion);
+            if (await Ui.ConfirmAsync("Remove the old version?",
+                    "CP Solution Saver 2 (the PowerShell version) is still installed. It uses the same hotkeys.\n\nRemove it now? Your settings, templates and solutions are kept and used by this version.",
+                    "Remove version 2", "Keep it"))
+                await Task.Run(Updater.RemoveLegacyVersion);
+            else { Config.KeepLegacyVersion = true; try { Config.Save(); } catch { } }
         }
 
         _tray = new TrayIcon();

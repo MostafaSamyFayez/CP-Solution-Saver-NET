@@ -181,7 +181,7 @@ public static class Charts
         var canvas = new Canvas { Height = 7 * (cell + gap) + 22, Width = weeks * (cell + gap) + 30, HorizontalAlignment = HorizontalAlignment.Left };
         var ramp = HeatRamp;
         var start = today.AddDays(-(int)today.DayOfWeek).AddDays(-7 * (weeks - 1));   // a Sunday
-        string lastMonth = "";
+        string lastMonth = ""; int lastLabelWeek = -10;
         for (int w = 0; w < weeks; w++)
         {
             for (int d = 0; d < 7; d++)
@@ -199,13 +199,14 @@ public static class Charts
                 canvas.Children.Add(r);
             }
             var monthOfWeek = start.AddDays(w * 7).ToString("MMM", CultureInfo.InvariantCulture);
-            if (monthOfWeek != lastMonth && w < weeks - 1)
+            if (monthOfWeek != lastMonth && w < weeks - 1 && w - lastLabelWeek >= 3)
             {
+                lastLabelWeek = w;
                 var t = Label(monthOfWeek, 10.5);
                 Canvas.SetLeft(t, 30 + w * (cell + gap)); Canvas.SetTop(t, 0);
                 canvas.Children.Add(t);
-                lastMonth = monthOfWeek;
             }
+            lastMonth = monthOfWeek;
         }
         foreach (var (row, name) in new[] { (1, "Mon"), (3, "Wed"), (5, "Fri") })
         {

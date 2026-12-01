@@ -30,7 +30,7 @@ public partial class TemplatesPage : Page
     {
         _switching = true;
         List.Items.Clear();
-        foreach (var t in Templates.List())
+        foreach (var t in Templates.List().OrderBy(t => t.Language == "C++" ? "0" : t.Language).ThenBy(t => t.Name.EndsWith(" - Basic") ? 0 : 1).ThenBy(t => t.Name))
         {
             var isDefault = Templates.DefaultPathFor(Cfg, t.Ext) is string d && string.Equals(d, t.Path, StringComparison.OrdinalIgnoreCase);
             List.Items.Add(new ListBoxItem { Content = (isDefault ? "✓  " : "     ") + t.Name, Tag = t, ToolTip = isDefault ? "Used after saving" : null });

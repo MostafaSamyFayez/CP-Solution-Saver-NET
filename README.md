@@ -1,49 +1,97 @@
-# CP Solution Saver (.NET)
+# CP Solution Saver
 
-Save an accepted competitive-programming solution to your Git/GitHub solutions repo with one
-keystroke: the problem's name, link, difficulty and topics go into a clean header, the file is put in
+[![Download for Windows](https://img.shields.io/badge/Download-Setup.exe%20for%20Windows-0078D4?style=for-the-badge&logo=windows)](https://github.com/MostafaSamyFayez/CP-Solution-Saver-NET/releases/latest/download/CPSolutionSaver-win-Setup.exe)
+&nbsp; [All releases](https://github.com/MostafaSamyFayez/CP-Solution-Saver-NET/releases)
+
+Save every accepted competitive-programming solution to your Git / GitHub solutions repo with **one
+keystroke**. The problem's name, link, difficulty and topics go into a clean header, the file goes to
 `Platform/Id_Name.ext`, your README progress and indexes are updated, and it is committed and pushed.
 
-This is version 3: a rewrite of [CP Solution Saver](https://github.com/MostafaSamyFayez/CP-Solution-Saver)
-(PowerShell, 2.x) in **C# / .NET 10 with WPF**, for a modern Windows 11 look and a one-file installer
-with automatic updates. It reads and writes exactly the same files as version 2, so your existing
-solutions repo, settings and templates keep working.
 
-> **Status: in development.** The core (headers, saving, git, README/indexes, templates, quick save,
-> report data) is ported and tested. The windows are being built step by step; until the first
-> release, use [version 2](https://github.com/MostafaSamyFayez/CP-Solution-Saver/releases/latest).
+## Install
 
-## Roadmap
+1. **[Download CPSolutionSaver-win-Setup.exe](https://github.com/MostafaSamyFayez/CP-Solution-Saver-NET/releases/latest/download/CPSolutionSaver-win-Setup.exe)** and run it.
+   It installs in a few seconds for your Windows user: no admin rights, nothing else to install.
+2. Windows may say *"Windows protected your PC"* (the app is new and not code-signed): click
+   **More info > Run anyway**.
+3. The app opens with a short tour and the setup: choose your practice file (main.cpp, main.py ...)
+   and your solutions folder. Done: it lives in the tray next to the clock and starts with Windows.
 
-| Step | What | Status |
-|---|---|---|
-| 1 | Repo, project structure, core logic ported from 2.x, tests (incl. identical output to 2.x) | done |
-| 2 | Save window, tray icon, hotkeys, quick save, templates, settings, first-run setup | in progress |
-| 3 | Solved problems: search, filters, sorting, stars, code viewer with syntax colouring | |
-| 4 | Analytics page with charts inside the app | |
-| 5 | Setup.exe + automatic updates (Velopack), welcome tour, first release | |
+You need [Git for Windows](https://git-scm.com/download/win) (to save into a git repo). GitHub is
+optional: an empty folder becomes a local repo, and you can connect GitHub later (Settings).
 
-## Features (from version 2, all coming to this version)
+**Updating:** automatic. The app checks for a new version twice a day and asks before updating (only
+the changed parts are downloaded). Check any time: Settings > *Check for updates*, or the tray menu.
 
-- **Save** (Ctrl+Alt+Shift+S): a form with the header's data; name, difficulty and topics looked up
-  online for Codeforces, LeetCode, AtCoder and CSES.
-- **Quick save** (Ctrl+Alt+Shift+F): saves the practice file you edited last, no questions.
-- **Solved problems** (Ctrl+Alt+Shift+B): search, filter (platform, topic, level, language, starred),
-  sort, star, view the code with syntax colouring, load a solution back into your practice file.
-- **Levels** Easy / Medium / Hard (from LeetCode words or rating cut-offs), **stars**, **numbering**
-  in solve order.
-- **Analytics**: totals, streaks, calendar, progress over time, by level / rating / platform / topic / language.
-- **Templates** per language (C++, C, Python, ...), reset the practice file after saving.
-- Works **without GitHub** (local git repo), connect GitHub later; an empty folder becomes a repo.
-- C++, C, Python, Java, C#, JavaScript, Kotlin, Go, Rust.
+**Uninstalling:** Settings > *Uninstall...* (asks whether to keep your settings), or Windows
+Settings > Apps > Installed apps > CP Solution Saver > Uninstall. Your solutions repo is never touched.
+
+**Coming from version 2 (PowerShell)?** Install this one: it uses your existing settings, templates
+and solutions, and offers to remove version 2 (they share the hotkeys).
+
+## How it works
+
+Write your solution in your practice file with a small header at the top:
+
+```cpp
+/*
+ * Problem Name: Watermelon
+ * Problem Link: https://codeforces.com/problemset/problem/4/A
+ */
+```
+
+Only the **link** is required: it identifies the problem, so the same problem is never saved twice.
+The name, difficulty and topics are looked up online for **Codeforces, LeetCode, AtCoder and CSES**.
+Python files use a `"""` docstring header; `//` or `#` comment headers work too.
+
+| Hotkey | |
+|---|---|
+| **Ctrl + Alt + Shift + S** | Save solution: the form with everything read from your file; check it, press Save (Ctrl+S) |
+| **Ctrl + Alt + Shift + F** | Quick save: saves the practice file you edited last, no window |
+| **Ctrl + Alt + Shift + B** | Solved problems |
+
+Saved as `Codeforces/4A_Watermelon.cpp` with a tidy header (name, link, platform, id, difficulty,
+level, topics, date, notes). Saving the same problem again updates that file (keeping the first
+date and the star); another language goes next to it. After saving, the practice file is reset to
+your template.
+
+### Solved problems
+
+Search, filter (platform, topic, level, language, starred), sort by any column, star problems,
+double-click to read the code with syntax colouring, and load a solution back into your practice
+file to review it (your current file is backed up first).
+
+
+### Analytics
+
+Totals, streaks, a 12-month activity calendar, problems over time, and breakdowns by level, rating,
+platform, topic and language, all read from your saved solutions (so everything you solved before
+counts too).
+
+
+### More
+
+- **Levels** Easy / Medium / Hard: LeetCode's words, your own choice, or the rating (cut-offs in Settings).
+- **Stars** and **numbering** (#1 = the first problem you solved).
+- **Templates** per language (C++, C, Python ...), with a coloured editor.
+- Your solutions repo gets a **README progress section** and indexes **by platform, topic and difficulty**.
+- **GitHub from the app**: create a repo, connect an existing one, or clone yours on a new PC.
+- C++, C, Python, Java, C#, JavaScript, Kotlin, Go, Rust. Light and dark theme.
 
 ## For developers
 
-- Requirements: Windows 10/11, [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), git.
-  `tools\build.ps1` installs a private .NET 10 SDK if you do not have one.
-- Build and test: `powershell -ExecutionPolicy Bypass -File tools\build.ps1` (add `-Run` to start the app).
-- Open `CPSaver.sln` in Visual Studio 2026 (or VS Code with C# Dev Kit, or Rider).
-- How it is built: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+C# / .NET 10, WPF with [WPF-UI](https://github.com/lepoco/wpfui) (Fluent design),
+[AvalonEdit](https://github.com/icsharpcode/AvalonEdit) and [Velopack](https://velopack.io)
+(installer and updates). All logic is in `src/CPSaver.Core` (tested on any OS); the app is `src/CPSaver.App`.
+
+- Build and test: `powershell -ExecutionPolicy Bypass -File tools\build.ps1` (`-Run` starts the app).
+  It installs a private .NET 10 SDK if you do not have one.
+- Release: `tools\release.ps1` (tests, self-contained build, Setup.exe, GitHub release).
+- Open `CPSaver.sln` in Visual Studio 2026, VS Code (C# Dev Kit) or Rider.
+- Architecture, files and how saving works: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+Version 3 is a rewrite of [CP Solution Saver 2](https://github.com/MostafaSamyFayez/CP-Solution-Saver)
+(PowerShell) and reads and writes exactly the same files.
 
 ## License
 

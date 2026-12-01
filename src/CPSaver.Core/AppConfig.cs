@@ -38,6 +38,8 @@ public sealed class AppConfig
     public string Theme { get; set; } = "System";
     /// <summary>Start with Windows (new in 3.0; the installer used to make a Startup shortcut).</summary>
     public bool StartWithWindows { get; set; } = true;
+    /// <summary>"Keep it" was chosen when asked to remove version 2 (PowerShell): do not ask again (new in 3.0).</summary>
+    public bool KeepLegacyVersion { get; set; }
     public int ConfigVersion { get; set; } = 4;
 
     /// <summary>Keys from the file that this version does not use (written back unchanged).</summary>
@@ -49,7 +51,7 @@ public sealed class AppConfig
         nameof(PushAfterSave), nameof(ResetAfterSave), nameof(CloseAfterSave), nameof(UpdateIndexes), nameof(QuickSaveNotify),
         nameof(BackupsToKeep), nameof(TutorialShown), nameof(AutoUpdateCheck), nameof(LevelMediumFrom), nameof(LevelHardFrom),
         nameof(BrowserSort), nameof(CodeViewerDark), nameof(CodeViewerLineNumbers), nameof(LastUpdateCheck), nameof(SkippedVersion),
-        nameof(Theme), nameof(StartWithWindows), nameof(ConfigVersion), "TemplatePath",
+        nameof(Theme), nameof(StartWithWindows), nameof(KeepLegacyVersion), nameof(ConfigVersion), "TemplatePath",
     };
 
     // ------------------------------------------------------------------ load / save
@@ -123,6 +125,7 @@ public sealed class AppConfig
         obj[nameof(SkippedVersion)] = SkippedVersion;
         obj[nameof(Theme)] = Theme;
         obj[nameof(StartWithWindows)] = StartWithWindows;
+        obj[nameof(KeepLegacyVersion)] = KeepLegacyVersion;
         obj[nameof(ConfigVersion)] = ConfigVersion;
         TextFile.Write(path, obj.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
     }
@@ -164,6 +167,7 @@ public sealed class AppConfig
                 case "skippedversion": SkippedVersion = ToStr(node); break;
                 case "theme": Theme = ToStr(node); break;
                 case "startwithwindows": StartWithWindows = ToBool(node, StartWithWindows); break;
+                case "keeplegacyversion": KeepLegacyVersion = ToBool(node, KeepLegacyVersion); break;
                 case "configversion": ConfigVersion = ToInt(node, ConfigVersion); break;
                 case "templatepath": _unknown[key] = node.DeepClone(); break;   // 2.0 legacy, kept for older versions
             }

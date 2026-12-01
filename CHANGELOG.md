@@ -1,15 +1,36 @@
 # Changelog
 
-## 3.0.0 - in development
+## 3.0.0 - 2026-12-01
 
-Rewrite of CP Solution Saver 2.8 in C# / .NET 10 with WPF.
+CP Solution Saver rewritten in C# / .NET 10 with WPF: a modern Windows 11 look, one Setup.exe,
+automatic updates, and the same files as version 2 (your settings, templates and solutions repo carry over).
 
-### Step 1 (2026-12-01)
-- New solution: `CPSaver.Core` (all logic), `CPSaver.App` (WPF window shell with side menu, tray icon,
-  global hotkeys, single instance, light/dark theme), `CPSaver.Tests`.
-- Core ported from 2.8: settings (same config.json), header parsing and writing, platforms and problem
-  identity, levels, online lookups, file paths, scanning and numbering, README + indexes, git, saving,
-  stars, templates, practice-file backups and loading, quick save, GitHub helpers, report data.
-- Tests: the 2.x behaviour tests ported, plus parity tests that compare headers, saved files, README and
-  indexes with outputs recorded from the PowerShell version.
-- Fixed: starring a Python solution kept the file's `"""` header (2.x wrote a `/* */` header).
+### Install, update, uninstall
+- **Setup.exe** installs for your user in seconds (no admin rights, nothing else needed), adds Start
+  Menu and desktop shortcuts, and starts with Windows (in the tray).
+- **Automatic updates**: checks GitHub twice a day and asks (Update now / Later / Skip this version);
+  only the changed parts are downloaded. Settings > Check for updates any time.
+- **Uninstall** from Settings (choose to keep or delete your settings) or Windows Settings > Apps.
+- Offers to remove version 2 (PowerShell) if it is still installed.
+
+### App
+- Fluent window with a side menu: Save solution, Solved problems, Analytics, Templates, Settings.
+  Light / dark theme (or follow Windows).
+- **Save**: the header of the practice file you edited last, looked up online (Codeforces, LeetCode,
+  AtCoder, CSES), where it will be saved, "solved before" (update, or keep both), topic picker,
+  level, star; Ctrl+S.
+- **Quick save** (Ctrl+Alt+Shift+F) with a message or a Windows notification.
+- **Solved problems**: search, filters, sorting (remembered), stars, coloured preview, code viewer
+  (line numbers, dark, zoom, copy), load back into the practice file, open on GitHub, rebuild index.
+- **Analytics** inside the app: totals, streaks, 12-month calendar, progress over time, by level,
+  platform, rating, topic and language, starred problems.
+- **Templates**: coloured editor, new / duplicate / rename / delete, the one used after saving.
+- **Settings**: practice files, solutions folder, create / connect / clone GitHub repos, saving
+  options, level cut-offs, theme, start with Windows, updates, git name and email.
+- First start: a short tour and the setup (practice file, solutions folder, git name). Tray menu >
+  How to use shows the tour again.
+
+### Under the hood
+- `CPSaver.Core` (all logic, tested on any OS) ported from 2.8, with parity tests that compare
+  headers, saved files, README and indexes with outputs recorded from the PowerShell version.
+- Fixed: starring a Python solution keeps its `"""` header (2.x wrote `/* */`).
