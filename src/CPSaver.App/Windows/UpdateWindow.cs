@@ -18,7 +18,7 @@ public sealed class UpdateWindow : DialogWindow
         var v = update.TargetFullRelease.Version.ToString();
         Body.Children.Add(Text($"CP Solution Saver {v} is available", Wpf.Ui.Controls.FontTypography.Subtitle));
         Body.Children.Add(Hint($"You have {Updater.CurrentVersion}. Updating takes a few seconds: your settings, templates and solutions are kept.", 4));
-        var notes = (update.TargetFullRelease.NotesMarkdown ?? "").Trim();
+        var notes = Unwrap(update.TargetFullRelease.NotesMarkdown ?? "");
         if (notes.Length > 0)
         {
             Body.Children.Add(Text("What's new", Wpf.Ui.Controls.FontTypography.BodyStrong, 14));
@@ -50,6 +50,22 @@ public sealed class UpdateWindow : DialogWindow
             _state.Text = "The update failed: " + ex.Message;
             foreach (var b in Buttons.Children.OfType<Button>()) b.IsEnabled = true;
         }
+    }
+
+    /// <summary>Joins the CHANGELOG's wrapped lines (indented continuation lines) back into whole sentences.</summary>
+    internal static string Unwrap(string markdown)
+    {
+        var lines = new List<string>();
+        foreach (var raw in markdown.Replace("\r\n", "\n").Split('\n'))
+        {
+            var line = raw.TrimEnd();
+            var t = line.TrimStart();
+            bool continuation = lines.Count > 0 && line.Length > t.Length && t.Length > 0
+                && !t.StartsWith("- ") && !t.StartsWith("* ") && lines[^1].Trim().Length > 0;
+            if (continuation) lines[^1] += " " + t;
+            else lines.Add(line);
+        }
+        return string.Join("\r\n", lines).Trim();
     }
 
     public static void Offer(UpdateInfo update) => new UpdateWindow(update).ShowDialog();

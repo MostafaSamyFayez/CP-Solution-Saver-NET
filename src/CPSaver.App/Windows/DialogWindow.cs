@@ -24,7 +24,15 @@ public class DialogWindow : FluentWindow
         WindowBackdropType = WindowBackdropType.Mica;
         ShowInTaskbar = false;
         var owner = Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive && w != this);
-        if (owner is not null) Owner = owner; else WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        if (owner is not null) Owner = owner;
+        else
+        {
+            // opened from the tray, a hotkey or a timer: come to the front instead of opening behind other apps
+            WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            ShowInTaskbar = true;
+            Topmost = true;
+            ContentRendered += (_, _) => { Activate(); Topmost = false; };
+        }
 
         var root = new DockPanel();
         var bar = new TitleBar { Title = title, ShowMaximize = false, ShowMinimize = false };
