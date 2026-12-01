@@ -36,7 +36,7 @@ public partial class AnalyticsPage : Page
         }
         var empty = d is null || d.Total == 0;
         EmptyText.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
-        Content.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
+        Body.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
         if (empty || d is null) return;
         Draw(d);
     }

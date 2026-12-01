@@ -44,7 +44,7 @@ public sealed class CodeEditor : TextEditor
     }
 
     /// <summary>Language name (C++, Python, ...) used for the colours.</summary>
-    public string Language
+    public new string Language
     {
         get => _language;
         set { _language = value; Retokenize(); }

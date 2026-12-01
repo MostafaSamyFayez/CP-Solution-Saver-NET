@@ -48,6 +48,7 @@ if ("$have" -notmatch [regex]::Escape($vpkVersion)) {
     & $dotnet tool update -g vpk --version $vpkVersion
     if ($LASTEXITCODE -ne 0) { & $dotnet tool install -g vpk --version $vpkVersion }
 }
+if (Test-Path $releases) { Remove-Item $releases -Recurse -Force }   # start clean: only this version + the previous one
 New-Item -ItemType Directory -Force -Path $releases | Out-Null
 $token = $null
 if (-not $NoUpload) {
@@ -64,7 +65,7 @@ $m = [regex]::Match($cl, "(?ms)^## $([regex]::Escape($ver))[^\n]*\n(.*?)(?=^## |
 $text = if ($m.Success) { $m.Groups[1].Value.Trim() } else { "CP Solution Saver $ver" }
 [IO.File]::WriteAllText($notes, $text, (New-Object System.Text.UTF8Encoding($false)))
 
-& $vpk pack --packId $packId --packVersion $ver --packDir $publish --mainExe 'CPSolutionSaver.exe' `
+& $vpk pack --packId $packId --packVersion $ver --runtime win-x64 --packDir $publish --mainExe 'CPSolutionSaver.exe' `
     --packTitle 'CP Solution Saver' --packAuthors 'Mostafa Sami Fayez' --icon (Join-Path $root 'src\CPSaver.App\Assets\app.ico') `
     --releaseNotes $notes --outputDir $releases --shortcuts 'Desktop,StartMenuRoot'
 if ($LASTEXITCODE -ne 0) { throw 'vpk pack failed.' }
