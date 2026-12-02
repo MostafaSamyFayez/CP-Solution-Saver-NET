@@ -27,7 +27,8 @@ public sealed class ProgressWindow : DialogWindow
         Body.Children.Add(_step);
         Buttons.Margin = new Thickness(0, 0, 0, 18);   // no buttons: just the bottom space
         SizeToContent = SizeToContent.Manual;          // a fixed, compact size (the window opens before it can measure itself)
-        Height = 168;
+        MinHeight = 0;                                 // the window style asks for a taller window
+        Height = MaxHeight = 168;
         Closing += (_, e) => { if (!_done) e.Cancel = true; };
     }
 
