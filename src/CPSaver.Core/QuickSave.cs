@@ -33,6 +33,7 @@ public static class QuickSave
             var fileName = Path.GetFileName(practice);
             Emit($"File: {practice} (most recently saved practice file)");
             var code = TextFile.Read(practice);
+            if (cfg.AutoFetch) Emit("Looking up the problem online...");
             var info = await SolutionInfo.FromCodeAsync(code, Path.GetExtension(practice), cfg.AutoFetch, null, ct).ConfigureAwait(false);
             if (info.Metadata is not null) Emit(info.Metadata.Message);
             if (info.Link.Length == 0)

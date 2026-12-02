@@ -132,14 +132,30 @@ public partial class App : Application
         _window.ShowPage(page);
     }
 
+    private bool _quickSaving;
+
     private async Task QuickSaveAsync()
     {
-        var cfg = AppConfig.Load();   // the latest settings (the window may have changed them)
-        Config = cfg;
-        var result = await Task.Run(() => QuickSave.RunAsync(cfg));
-        var title = result.Success ? result.Title : "Quick save failed";
-        if (cfg.QuickSaveNotify == "notification" && _tray is not null) _tray.ShowBalloon(title, string.Join("\n", result.Summary), !result.Success);
-        else ResultWindow.Display(title, result.Summary, result.Success, result.LogFile);
+        if (_quickSaving) return;   // the hotkey pressed again while saving: the progress window is already up
+        _quickSaving = true;
+        try
+        {
+            var cfg = AppConfig.Load();   // the latest settings (the window may have changed them)
+            Config = cfg;
+            QuickSaveResult result;
+            if (cfg.QuickSaveNotify == "notification" && _tray is not null)
+                result = await Task.Run(() => QuickSave.RunAsync(cfg));   // notifications only: no windows at all
+            else
+            {
+                var file = cfg.ActivePracticeFile();
+                var what = file is null ? "Saving your solution..." : $"Saving {System.IO.Path.GetFileName(file)}...";
+                result = await ProgressWindow.RunAsync("Quick save", what, step => Task.Run(() => QuickSave.RunAsync(cfg, step)));
+            }
+            var title = result.Success ? result.Title : "Quick save failed";
+            if (cfg.QuickSaveNotify == "notification" && _tray is not null) _tray.ShowBalloon(title, string.Join("\n", result.Summary), !result.Success);
+            else ResultWindow.Display(title, result.Summary, result.Success, result.LogFile);
+        }
+        finally { _quickSaving = false; }
     }
 
     // ------------------------------------------------------------------ updates

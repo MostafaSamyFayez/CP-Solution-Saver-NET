@@ -42,7 +42,12 @@ public class DialogWindow : FluentWindow
         root.Children.Add(Buttons);
         root.Children.Add(Body);
         Content = root;
-        PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { DialogResult = false; } };
+        PreviewKeyDown += (_, e) =>
+        {
+            if (e.Key != Key.Escape) return;
+            try { DialogResult = false; }            // shown with ShowDialog
+            catch (InvalidOperationException) { Close(); }   // shown with Show
+        };
     }
 
     protected static TextBlock Text(string text, FontTypography typo = FontTypography.Body, double top = 0) =>
