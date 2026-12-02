@@ -91,6 +91,14 @@ public static class ExtraTests
                 string.Join(", ", mixed.OrderBy(SolveDate.SortValue)));
             Check("sort text sorts like the value", mixed.OrderBy(SolveDate.SortText, StringComparer.Ordinal).SequenceEqual(mixed.OrderBy(SolveDate.SortValue)));
 
+            Equal("click Solved (sorted by #): newest first", "DateSort DESC", BrowserSort.Next("Num DESC", "DateSort"));
+            Equal("click Solved again: oldest first", "DateSort ASC", BrowserSort.Next("DateSort DESC", "DateSort"));
+            Equal("and again: newest first", "DateSort DESC", BrowserSort.Next("DateSort ASC", "DateSort"));
+            Equal("click # while sorted by Solved", "Num DESC", BrowserSort.Next("DateSort ASC", "Number"));
+            Equal("click # again", "Num ASC", BrowserSort.Next("Num DESC", "Number"));
+            Equal("click Name: A-Z, then Z-A", "Name DESC", BrowserSort.Next(BrowserSort.Next("Num DESC", "Name"), "Name"));
+            Equal("no remembered sort", "DateSort DESC", BrowserSort.Next("", "DateSort"));
+
             var info = SolutionInfo.FromCode("/*\n * Problem Link: https://codeforces.com/problemset/problem/71/A\n */\nint main(){}\n", ".cpp");
             Check("a new save gets the date and the time", info.DateAuto && System.Text.RegularExpressions.Regex.IsMatch(info.DateSolved, @"^\d{4}-\d\d-\d\d \d\d:\d\d$"), info.DateSolved);
 

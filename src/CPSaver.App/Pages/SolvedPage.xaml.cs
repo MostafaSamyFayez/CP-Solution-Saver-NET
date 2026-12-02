@@ -171,10 +171,7 @@ public partial class SolvedPage : Page
     private void Grid_Sorting(object sender, DataGridSortingEventArgs e)
     {
         e.Handled = true;
-        var col = e.Column.SortMemberPath;
-        var dir = e.Column.SortDirection == ListSortDirection.Ascending ? "DESC" : "ASC";
-        if (e.Column.SortDirection is null) dir = col is "Number" or "DateSort" or "StarSort" ? "DESC" : "ASC";
-        Cfg.BrowserSort = (col == "Number" ? "Num" : col) + " " + dir;
+        Cfg.BrowserSort = BrowserSort.Next(Cfg.BrowserSort, e.Column.SortMemberPath);
         try { Cfg.Save(); } catch { }
         ApplySort(Cfg.BrowserSort);
     }

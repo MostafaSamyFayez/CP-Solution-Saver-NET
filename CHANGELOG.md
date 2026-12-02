@@ -6,7 +6,8 @@
   saved before keep their date (they count as the start of that day); saving the same problem again
   still keeps the first date and time.
 - **Solved problems: the Solved column sorts correctly** by date and time, newest or oldest first,
-  including a mix of older date-only solutions and new ones.
+  including a mix of older date-only solutions and new ones. Clicking a column header a second time
+  now reliably flips between newest/oldest (or A-Z/Z-A); before, some columns stayed in one direction.
 - Numbering (#1 = first solved), the README / index lists and the analytics follow the time inside a day.
 
 ## 3.0.2 - 2026-12-01
