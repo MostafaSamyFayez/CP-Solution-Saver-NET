@@ -89,7 +89,7 @@ public static class SolutionRepo
             Level = Levels.Of(diff, lvlText),
             Starred = Levels.IsTruthy(f.Get(Header.Starred)),
             Topics = MetadataFetcher.MergeTopics(new[] { f.Get(Header.Topics) }),
-            DateSolved = f.ContainsKey(Header.DateSolved) ? f.Get(Header.DateSolved) : file.LastWriteTime.ToString("yyyy-MM-dd"),
+            DateSolved = f.ContainsKey(Header.DateSolved) ? f.Get(Header.DateSolved) : file.LastWriteTime.ToString("yyyy-MM-dd"),   // no date in the header: the file date (a guess, so no time)
             Notes = f.Get(Header.Notes),
             Language = lang.Name,
             Ext = file.Extension.ToLowerInvariant(),
@@ -99,7 +99,7 @@ public static class SolutionRepo
 
     /// <summary>
     /// Numbers problems in the order they were first solved (#1 = first). The same problem in two
-    /// languages shares one number. Ties (same date) go by path.
+    /// languages shares one number. Ties (same date and time) go by path.
     /// </summary>
     public static void SetNumbers(IList<SavedSolution> solutions)
     {
@@ -107,7 +107,7 @@ public static class SolutionRepo
         foreach (var s in solutions)
         {
             var k = s.ProblemIdentity;
-            var v = $"{s.DateSolved}|{s.RelPath}";
+            var v = $"{SolveDate.SortText(s.DateSolved)}|{s.RelPath}";
             if (!first.TryGetValue(k, out var cur) || string.CompareOrdinal(v, cur) < 0) first[k] = v;
         }
         var order = new Dictionary<string, int>();
@@ -121,7 +121,7 @@ public static class SolutionRepo
     {
         var all = GetAll(repoPath);
         var weekAgo = DateTime.Now.AddDays(-7).ToString("yyyy-MM-dd");
-        var week = all.Where(s => string.CompareOrdinal(s.DateSolved, weekAgo) >= 0).Select(s => s.ProblemIdentity).Distinct().Count();
+        var week = all.Where(s => string.CompareOrdinal(SolveDate.Day(s.DateSolved), weekAgo) >= 0).Select(s => s.ProblemIdentity).Distinct().Count();
         var problems = all.Select(s => s.ProblemIdentity).Distinct().Count();
         return (all.Count, problems, week);
     }

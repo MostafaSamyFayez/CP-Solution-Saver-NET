@@ -42,7 +42,7 @@ public static class Indexes
     public static string[] Update(string repoPath, DateTime? today = null)
     {
         var all = SolutionRepo.GetAll(repoPath)
-            .OrderByDescending(s => s.DateSolved, Cmp).ThenByDescending(s => s.RelPath, Cmp).ToList();
+            .OrderByDescending(s => SolveDate.SortText(s.DateSolved), Cmp).ThenByDescending(s => s.RelPath, Cmp).ToList();
         var stamp = (today ?? DateTime.Now).ToString("yyyy-MM-dd");
         var indexDir = Path.Combine(repoPath, "Index");
 

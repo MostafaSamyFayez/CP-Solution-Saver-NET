@@ -34,7 +34,7 @@ public sealed class SolutionRow : INotifyPropertyChanged
     public string Topics => string.Join(", ", S.Topics.Select(t => t.ToLowerInvariant()));
     public string Language => S.Language;
     public string DateSolved => S.DateSolved;
-    public string DateSort => S.DateSolved + "|" + S.RelPath;
+    public long DateSort => SolveDate.SortValue(S.DateSolved);
     public string Search { get; }
     public event PropertyChangedEventHandler? PropertyChanged;
 }

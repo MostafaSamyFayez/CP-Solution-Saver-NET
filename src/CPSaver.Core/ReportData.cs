@@ -44,9 +44,9 @@ public sealed class ReportData
         var problems = new List<ReportProblem>();
         foreach (var g in all.GroupBy(s => s.Number).OrderBy(g => g.Key))
         {
-            var items = g.OrderBy(s => s.DateSolved, StringComparer.Ordinal).ThenBy(s => s.RelPath, StringComparer.Ordinal).ToList();
+            var items = g.OrderBy(s => SolveDate.SortText(s.DateSolved), StringComparer.Ordinal).ThenBy(s => s.RelPath, StringComparer.Ordinal).ToList();
             var p = items[0];
-            var ok = DateTime.TryParseExact(p.DateSolved, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d);
+            var ok = SolveDate.TryParse(p.DateSolved, out var d);
             problems.Add(new ReportProblem
             {
                 Number = g.Key, Name = p.Name, Link = p.Link, Platform = p.Platform, Difficulty = p.Difficulty,

@@ -60,7 +60,7 @@
                 <DataGridTextColumn Header="Level" Binding="{Binding Level}" SortMemberPath="LevelSort" Width="80" />
                 <DataGridTextColumn Header="Topics" Binding="{Binding Topics}" Width="2*" />
                 <DataGridTextColumn Header="Language" Binding="{Binding Language}" Width="85" />
-                <DataGridTextColumn Header="Solved" Binding="{Binding DateSolved}" SortMemberPath="DateSort" Width="95" />
+                <DataGridTextColumn Header="Solved" Binding="{Binding DateSolved}" SortMemberPath="DateSort" Width="125" />
             </DataGrid.Columns>
         </DataGrid>
 

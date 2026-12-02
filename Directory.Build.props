@@ -1,7 +1,7 @@
 <Project>
   <!-- Shared settings for every project in the solution. -->
   <PropertyGroup>
-    <Version>3.0.2</Version>
+    <Version>3.1.0</Version>
     <Authors>Mostafa Sami Fayez</Authors>
     <Product>CP Solution Saver</Product>
     <Copyright>Copyright (c) 2026 Mostafa Sami Fayez</Copyright>

@@ -98,7 +98,7 @@ public sealed class SolutionInfo
         var pi = Platforms.Detect(info.Link);
         if (info.Platform.Length == 0 && info.Link.Length > 0) info.Platform = pi.Platform;
         if (info.Id.Length == 0) info.Id = pi.Id;
-        if (info.DateSolved.Length == 0) { info.DateSolved = DateTime.Now.ToString("yyyy-MM-dd"); info.DateAuto = true; }
+        if (info.DateSolved.Length == 0) { info.DateSolved = SolveDate.Now(); info.DateAuto = true; }
         info.UpdatePath();
         return info;
     }

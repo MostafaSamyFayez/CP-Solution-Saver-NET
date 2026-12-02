@@ -136,7 +136,7 @@ public static class Demo
         {
             int ago = k < recent.Length ? recent[k]
                 : 12 + (int)Math.Round(Math.Pow((k - recent.Length + rnd.NextDouble()) / (n - recent.Length), 1.6) * 320);
-            dates[n - 1 - k] = today.AddDays(-ago);
+            dates[n - 1 - k] = today.AddDays(-ago).AddMinutes(9 * 60 + rnd.Next(14 * 60));   // between 09:00 and 23:00
         }
         for (int i = 0; i < n; i++)
         {
@@ -151,7 +151,7 @@ public static class Demo
             };
             if (p.Difficulty.Length > 0) lines.Add($"{(py ? "" : " * ")}Difficulty: {p.Difficulty}");
             lines.Add($"{(py ? "" : " * ")}Topics: {p.Topics}");
-            lines.Add($"{(py ? "" : " * ")}Date Solved: {day:yyyy-MM-dd}");
+            lines.Add($"{(py ? "" : " * ")}Date Solved: {SolveDate.ToText(day)}");
             if (p.Star) lines.Add($"{(py ? "" : " * ")}Starred: yes");
             lines.Add(py ? "\"\"\"" : " */");
             var code = string.Join("\n", lines) + "\n\n" + (py ? PyBody : CppBody) + "\n";

@@ -77,5 +77,53 @@ public static class ExtraTests
             Check("update check off -> never automatic", !AppInfo.UpdateCheckDue(c, now));
             Check("version is set", System.Text.RegularExpressions.Regex.IsMatch(AppInfo.Version, @"^\d+\.\d+\.\d+"), AppInfo.Version);
         });
+        Run("19 Date and time solved", () =>
+        {
+            Check("parse date + time", SolveDate.Parse("2026-12-02 14:33") == new DateTime(2026, 12, 2, 14, 33, 0));
+            Check("parse date only (older files) = midnight", SolveDate.Parse("2026-12-02") == new DateTime(2026, 12, 2));
+            Check("parse a typed 12-hour time", SolveDate.Parse("2026-12-02 2:33 PM") == new DateTime(2026, 12, 2, 14, 33, 0));
+            Check("parse with seconds / T", SolveDate.Parse("2026-12-02 14:33:59") is not null && SolveDate.Parse("2026-12-02T14:33") is not null);
+            Check("not a date", SolveDate.Parse("yesterday") is null && SolveDate.SortValue("yesterday") == 0 && SolveDate.Day("x") == "");
+            Equal("day of a timed date", "2026-12-02", SolveDate.Day("2026-12-02 14:33"));
+            var mixed = new[] { "2026-12-02 14:33", "2026-12-01", "2026-12-02 09:05", "2026-12-02", "2025-01-31 23:59" };
+            SameText("sorting mixes old and new dates in time order",
+                "2025-01-31 23:59, 2026-12-01, 2026-12-02, 2026-12-02 09:05, 2026-12-02 14:33",
+                string.Join(", ", mixed.OrderBy(SolveDate.SortValue)));
+            Check("sort text sorts like the value", mixed.OrderBy(SolveDate.SortText, StringComparer.Ordinal).SequenceEqual(mixed.OrderBy(SolveDate.SortValue)));
+
+            var info = SolutionInfo.FromCode("/*\n * Problem Link: https://codeforces.com/problemset/problem/71/A\n */\nint main(){}\n", ".cpp");
+            Check("a new save gets the date and the time", info.DateAuto && System.Text.RegularExpressions.Regex.IsMatch(info.DateSolved, @"^\d{4}-\d\d-\d\d \d\d:\d\d$"), info.DateSolved);
+
+            // numbering and the analytics follow the time inside a day
+            var repo = Path.Combine(tmp, "timed");
+            Directory.CreateDirectory(repo);
+            CPSaver.Core.Git.Run(repo, "init", "-q", "-b", "main");
+            CPSaver.Core.Git.Run(repo, "config", "user.name", "T"); CPSaver.Core.Git.Run(repo, "config", "user.email", "t@example.com");
+            void Put(string link, string date)
+            {
+                var code = $"/*\n * Problem Name: P{link.GetHashCode() & 0xffff}\n * Problem Link: {link}\n * Date Solved: {date}\n */\nint main(){{}}\n";
+                var r = Saver.Save(SolutionInfo.FromCode(code, ".cpp"), repo, new SaveOptions { Push = false, UpdateIndexes = true });
+                Check("saved " + link, r.Success, r.Error);
+            }
+            Put("https://codeforces.com/problemset/problem/4/A", "2026-12-02 18:00");
+            Put("https://codeforces.com/problemset/problem/1/A", "2026-12-02 08:30");
+            Put("https://codeforces.com/problemset/problem/71/A", "2026-12-02");
+            Put("https://codeforces.com/problemset/problem/231/A", "2026-12-01 23:00");
+            var all = SolutionRepo.GetAll(repo);
+            SameText("numbers follow date and time (#1 = first)",
+                "231A #1, 71A #2, 1A #3, 4A #4",
+                string.Join(", ", all.OrderBy(s => s.Number).Select(s => $"{s.Id} #{s.Number}")));
+            var rd = ReportData.Build(repo, new DateTime(2026, 12, 2));
+            Check("analytics count timed dates per day", rd.Problems.Count(p => p.Date == new DateTime(2026, 12, 2)) == 3 && rd.CurrentStreak == 2,
+                $"{rd.Problems.Count(p => p.Date == new DateTime(2026, 12, 2))} today, streak {rd.CurrentStreak}");
+
+            // saving the same problem again keeps the first date and time
+            var again = SolutionInfo.FromCode("/*\n * Problem Name: Watermelon\n * Problem Link: https://codeforces.com/problemset/problem/4/A\n */\nint main(){ return 0; }\n", ".cpp");
+            Saver.Save(again, repo, new SaveOptions { Push = false, UpdateIndexes = true });
+            Equal("re-save keeps the first date and time", "2026-12-02 18:00",
+                SolutionRepo.GetAll(repo).First(s => s.Id == "4A").DateSolved);
+            var readme = File.ReadAllText(Path.Combine(repo, "README.md"));
+            Check("README lists the time", readme.Contains("2026-12-02 18:00"));
+        });
     }
 }

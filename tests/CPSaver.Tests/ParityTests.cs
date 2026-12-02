@@ -15,7 +15,8 @@ public static class ParityTests
 
     private static string S(JsonElement e, string p) => e.GetProperty(p).ValueKind == JsonValueKind.Null ? "" : e.GetProperty(p).GetString() ?? "";
     private static string Today => DateTime.Now.ToString("yyyy-MM-dd");
-    private static string Norm(string s) => s.Replace(Today, "TODAY");
+    // 3.1 writes the time too ("2026-12-02 14:33"); 2.x wrote only the date
+    private static string Norm(string s) => System.Text.RegularExpressions.Regex.Replace(s, System.Text.RegularExpressions.Regex.Escape(Today) + @"( \d\d:\d\d)?", "TODAY");
     private static string Lf(string s) => s.Replace("\r\n", "\n");
 
     public static void RunAll(string tmp)

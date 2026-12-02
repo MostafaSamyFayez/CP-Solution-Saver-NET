@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.0 - 2026-12-02
+
+- **Date solved now includes the time**: new saves write `Date Solved: 2026-12-02 14:33`. Solutions
+  saved before keep their date (they count as the start of that day); saving the same problem again
+  still keeps the first date and time.
+- **Solved problems: the Solved column sorts correctly** by date and time, newest or oldest first,
+  including a mix of older date-only solutions and new ones.
+- Numbering (#1 = first solved), the README / index lists and the analytics follow the time inside a day.
+
 ## 3.0.2 - 2026-12-01
 
 - Windows opened from the tray, a hotkey or the update check (update available, quick-save result ...)
