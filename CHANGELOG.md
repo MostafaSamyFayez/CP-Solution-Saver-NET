@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.2.0 - 2026-12-02
+
+- **Quick save shows its progress**: pressing Ctrl+Alt+Shift+F (or Quick save in the tray menu) opens a
+  small "Saving main.cpp..." window with a moving bar and the current step (looking up the problem,
+  updating the README, committing, pushing). When the save is done it closes and the usual result
+  message appears, as before. With "Windows notification" chosen in Settings there are still no windows.
+- Pressing the shortcut again while a quick save is running no longer starts a second save.
+
 ## 3.1.0 - 2026-12-02
 
 - **Date solved now includes the time**: new saves write `Date Solved: 2026-12-02 14:33`. Solutions
