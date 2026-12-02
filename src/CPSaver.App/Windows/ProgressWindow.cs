@@ -19,13 +19,15 @@ public sealed class ProgressWindow : DialogWindow
     public ProgressWindow(string title, string what) : base(title, 440)
     {
         Body.Children.Add(Text(what, FontTypography.BodyStrong, 4));
-        var bar = new System.Windows.Controls.ProgressBar { IsIndeterminate = true, Height = 4, Margin = new Thickness(0, 14, 0, 0) };
+        var bar = new System.Windows.Controls.ProgressBar { IsIndeterminate = true, Height = 4, Width = 392, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 14, 0, 0) };
         Body.Children.Add(bar);
         _step = Hint("Starting...", 10);
         _step.TextWrapping = TextWrapping.NoWrap;
         _step.TextTrimming = TextTrimming.CharacterEllipsis;
         Body.Children.Add(_step);
         Buttons.Margin = new Thickness(0, 0, 0, 18);   // no buttons: just the bottom space
+        SizeToContent = SizeToContent.Manual;          // a fixed, compact size (the window opens before it can measure itself)
+        Height = 168;
         Closing += (_, e) => { if (!_done) e.Cancel = true; };
     }
 
