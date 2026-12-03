@@ -52,6 +52,7 @@ New config keys in 3.0: `Theme`, `StartWithWindows`, `KeepLegacyVersion`.
 | `QuickSave.cs` | the no-window save and its message |
 | `GitHub.cs` | token from Git Credential Manager (never shown), create repo, connect + upload, clone |
 | `ReportData.cs` | numbers for the analytics page (one entry per problem, streaks, per day, languages) |
+| `BrowserSort.cs` | the solved-list sort after a column-header click (same column flips, from the remembered sort) |
 | `SolveDate.cs` | the "Date Solved" value: new saves write `yyyy-MM-dd HH:mm`; date-only values (older files) read as midnight; sort keys and day keys for the list, numbering, indexes and analytics |
 | `CodeTokenizer.cs` | colours for the code viewer / editor: comments, strings, numbers, keywords, types, library names, calls, preprocessor; 9 languages |
 | `AppInfo.cs` | version, repo URL, update schedule, version-2 detection |
@@ -86,6 +87,7 @@ Velopack for install / update / uninstall. Code-behind (no MVVM framework): each
 | `Controls/Charts.cs` | tiles, bars, columns, progress line, activity calendar (WPF shapes, tooltips, validated palette) |
 | `Windows/DialogWindow.cs` | base of the small windows (title bar, body, buttons) |
 | `Windows/SetupWindow.cs` | first-run tour + setup; tour only for "How to use" |
+| `Windows/ProgressWindow.cs` | "Saving ..." with a moving bar and the current step while a quick save runs; then the result message |
 | `Windows/UpdateWindow.cs` | "version X is available", notes, progress, Skip this version |
 | `Windows/UninstallWindow.cs` | keep or delete settings, then uninstall |
 | `Windows/CodeViewerWindow.cs`, `GitIdentityWindow.cs`, `TopicPickerWindow.cs`, `InputWindow.cs`, `ResultWindow.cs` | the other windows |
@@ -114,6 +116,13 @@ Hotkeys: Ctrl+Alt+Shift+S (save), +F (quick save), +B (solved problems).
 - Uninstall: Windows' uninstall command (from the registry), after removing the autostart value and,
   if chosen, the data folder (deleted by a helper after the app exits).
 - A build from source (`tools\build.ps1 -Run`) is "not installed": updates and uninstall say so.
+
+## Demo data
+
+`dotnet run --project tests/CPSaver.Tests -- demo <folder>` (`tests/CPSaver.Tests/Demo.cs`) makes a demo
+repo with 58 real problems (dates and times over the last ~10 months, a recent streak), a practice
+file and a settings folder. Start the app with `CPSAVER_DATA_DIR=<folder>\data` to use it: for
+screenshots, UI checks and trying the app without touching real data.
 
 ## Tests
 

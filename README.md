@@ -114,6 +114,7 @@ C# / .NET 10, WPF with [WPF-UI](https://github.com/lepoco/wpfui) (Fluent design)
   GitHub Actions tests, builds Setup.exe and publishes the release. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - Open `CPSaver.sln` in Visual Studio 2026, VS Code (C# Dev Kit) or Rider.
 - Architecture, files and how saving works: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- Project history, decisions and open items: [docs/PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md); working notes for contributors and AI assistants: [CLAUDE.md](CLAUDE.md).
 
 Version 3 is a rewrite of [CP Solution Saver 2](https://github.com/MostafaSamyFayez/CP-Solution-Saver)
 (PowerShell) and reads and writes exactly the same files.
