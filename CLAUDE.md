@@ -43,7 +43,7 @@ indexes, commit, push. Plus a solved-problems browser, analytics, templates, sta
 
 - Windows: `powershell -ExecutionPolicy Bypass -File tools\build.ps1` (builds, runs all tests;
   `-Run` starts the app). It installs a private .NET 10 SDK if needed.
-- Tests: `dotnet run --project tests/CPSaver.Tests` (own tiny runner, no packages; 327 tests).
+- Tests: `dotnet run --project tests/CPSaver.Tests` (own tiny runner, no packages; 347 tests).
   `-- online` adds live Codeforces/LeetCode lookups. Core and tests build on Linux/macOS too.
 - The WPF app (`src/CPSaver.App`) builds only on Windows (or with the Windows Desktop targeting pack).
 - Try the app without touching real data:

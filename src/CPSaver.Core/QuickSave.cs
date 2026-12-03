@@ -60,14 +60,17 @@ public static class QuickSave
                 if (save.Commit.Length == 0)
                 {
                     res.Title = "Already saved: " + info.Name;
-                    res.Summary = new() { $"{save.RelPath} is already up to date (same code) - nothing new to push." };
+                    res.Summary = save.Pushed
+                        ? new() { $"{save.RelPath} is already up to date (same code).",
+                                  $"Pushed {Saves(save.PushedEarlier)} that had not reached GitHub yet." }
+                        : new() { $"{save.RelPath} is already up to date (same code) - nothing new to push." };
                 }
                 else
                 {
                     res.Title = "Saved: " + info.Name;
                     res.Summary = new() { $"{save.RelPath} ({(save.IsUpdate ? "updated" : "new")})" };
                     if (details.Count > 0) res.Summary.Add(string.Join(" | ", details));
-                    res.Summary.Add(save.Pushed ? "Pushed to GitHub."
+                    res.Summary.Add(save.Pushed ? (save.PushedEarlier > 0 ? $"Pushed to GitHub (with {Saves(save.PushedEarlier)} that had not reached it yet)." : "Pushed to GitHub.")
                         : save.NoRemote ? "Saved on this PC (not connected to GitHub)."
                         : cfg.PushAfterSave ? "Committed locally (push skipped)."
                         : "Committed locally (push is off in Settings).");
@@ -83,7 +86,7 @@ public static class QuickSave
             {
                 var err = save.Error;
                 res.Summary = new() { err.Length > 0 ? err.Split('\n')[0] : "See the log for details." };
-                if (save.Commit.Length > 0) res.Summary.Add("Your commit is saved locally; it will go up with the next push.");
+                if (save.Commit.Length > 0 && !err.Contains("next save")) res.Summary.Add("Your commit is saved locally; it goes up with your next save.");
             }
         }
         catch (Exception ex)
@@ -99,4 +102,7 @@ public static class QuickSave
         }
         return res;
     }
+
+    /// <summary>"1 earlier save" / "3 earlier saves".</summary>
+    public static string Saves(int n) => n == 1 ? "1 earlier save" : $"{n} earlier saves";
 }

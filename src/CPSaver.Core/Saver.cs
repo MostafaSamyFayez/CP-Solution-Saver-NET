@@ -10,6 +10,8 @@ public sealed class SaveResult
     /// <summary>The commit subject, or "" when nothing changed.</summary>
     public string Commit { get; set; } = "";
     public bool Pushed { get; set; }
+    /// <summary>Earlier commits (e.g. saves whose push failed) that went up with this push.</summary>
+    public int PushedEarlier { get; set; }
     /// <summary>True when push was on but the repo is not connected to GitHub.</summary>
     public bool NoRemote { get; set; }
     public List<string> Log { get; } = new();
@@ -63,11 +65,24 @@ public static class Saver
         var hasUpstream = Git.HasUpstream(repoPath);
 
         // 1. get the latest from GitHub first, so the push is not rejected
+        bool offline = false;
         if (options.Push && hasUpstream)
         {
             Emit("Pulling latest changes...");
             var pull = Git.Run(repoPath, "pull", "--rebase", "--autostash");
-            if (!pull.Ok) { Emit("ERROR: git pull failed:\n" + pull.Output); return result; }
+            for (int i = 0; !pull.Ok && IsConnectionProblem(pull.Output) && i < RetryDelays.Length; i++)
+            {
+                Emit($"Could not reach GitHub; trying again in {RetryDelays[i].TotalSeconds:0} s...");
+                Thread.Sleep(RetryDelays[i]);
+                pull = Git.Run(repoPath, "pull", "--rebase", "--autostash");
+            }
+            if (!pull.Ok && IsConnectionProblem(pull.Output))
+            {
+                // no connection: still save and commit on this PC; the commit goes up with a later save
+                offline = true;
+                Emit("WARNING: Could not reach GitHub to pull; saving on this PC first:\n" + pull.Output);
+            }
+            else if (!pull.Ok) { Emit("ERROR: git pull failed:\n" + pull.Output); return result; }
         }
 
         // 2. choose the path (update the existing file for the same problem)
@@ -132,7 +147,8 @@ public static class Saver
         if (Git.Run(repoPath, "diff", "--cached", "--quiet").Ok)
         {
             Emit("No changes to commit (identical solution already saved).");
-            result.Success = true;
+            // an earlier save may have been committed but not pushed (no connection then): push it now
+            result.Success = !options.Push || PushStep(repoPath, result, Emit);
             return result;
         }
         var label = info.Id.Length > 0 ? $"{info.Platform} {info.Id} - {info.Name}" : $"{info.Platform} - {info.Name}";
@@ -152,25 +168,87 @@ public static class Saver
         result.Commit = subject;
         Emit("Committed: " + subject);
 
-        // 6. push
-        if (options.Push)
-        {
-            if (!Git.HasRemote(repoPath))
-            {
-                result.NoRemote = true;
-                Emit("Not connected to GitHub; commit kept locally.");
-            }
-            else
-            {
-                Emit("Pushing to GitHub...");
-                var push = hasUpstream ? Git.Run(repoPath, "push") : Git.Run(repoPath, "push", "-u", "origin", "HEAD");
-                if (!push.Ok) { Emit("ERROR: git push failed (your commit is saved locally; push later):\n" + push.Output); return result; }
-                result.Pushed = true;
-                Emit("Pushed to GitHub.");
-            }
-        }
+        // 6. push (with any earlier commits that did not reach GitHub)
+        if (options.Push && !PushStep(repoPath, result, Emit, offline)) return result;
         result.Success = true;
         return result;
+    }
+
+    // ------------------------------------------------------------------ pushing
+
+    /// <summary>Waits before trying a failed pull / push again (the connection sometimes drops for a few seconds). Tests set shorter ones.</summary>
+    public static TimeSpan[] RetryDelays { get; set; } = { TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(15) };
+
+    private static readonly System.Text.RegularExpressions.Regex ConnectionRx = new(
+        @"could not resolve host|unable to access|failed to connect|couldn't connect|could not connect|connection (timed out|reset|refused|was reset|closed)|timed out|early eof|rpc failed|ssl|tls|remote end hung up|could not read from remote|network|unexpected disconnect|http 50\d|returned error: 50\d|temporarily",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    private static readonly System.Text.RegularExpressions.Regex RejectedRx = new(
+        @"\[rejected\]|non-fast-forward|fetch first", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    // sign-in / permission problems: waiting does not fix them
+    private static readonly System.Text.RegularExpressions.Regex PermanentRx = new(
+        @"error: 40[134]|authentication failed|could not read username|terminal prompts disabled|permission denied|repository not found|does not appear to be a git repository",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    /// <summary>True when git's message looks like a dropped / missing internet connection (worth trying again).</summary>
+    public static bool IsConnectionProblem(string gitOutput) =>
+        ConnectionRx.IsMatch(gitOutput ?? "") && !PermanentRx.IsMatch(gitOutput ?? "");
+
+    /// <summary>
+    /// Pushes the branch to GitHub, with every earlier commit that is not there yet. Tries again after
+    /// a short wait when the connection drops, and pulls first when GitHub has commits this PC lacks.
+    /// </summary>
+    public static GitResult PushWithRetry(string repoPath, Action<string>? log = null)
+    {
+        for (int attempt = 0; ; attempt++)
+        {
+            var upstream = Git.HasUpstream(repoPath);
+            var push = upstream ? Git.Run(repoPath, "push") : Git.Run(repoPath, "push", "-u", "origin", "HEAD");
+            if (push.Ok || attempt >= RetryDelays.Length) return push;
+            if (upstream && RejectedRx.IsMatch(push.Output))
+            {
+                log?.Invoke("GitHub has newer commits; pulling them first...");
+                var pull = Git.Run(repoPath, "pull", "--rebase", "--autostash");
+                if (!pull.Ok && !IsConnectionProblem(pull.Output)) return new GitResult(pull.Code, "git pull failed:\n" + pull.Output);
+                if (pull.Ok) continue;
+            }
+            else if (!IsConnectionProblem(push.Output)) return push;   // e.g. sign-in refused: trying again will not help
+            log?.Invoke($"Push failed (connection problem); trying again in {RetryDelays[attempt].TotalSeconds:0} s...");
+            Thread.Sleep(RetryDelays[attempt]);
+        }
+    }
+
+    /// <summary>
+    /// The push step of a save: pushes the new commit and/or earlier ones that did not reach GitHub.
+    /// Returns false (with an ERROR line) when the push failed.
+    /// </summary>
+    private static bool PushStep(string repoPath, SaveResult result, Action<string> emit, bool offline = false)
+    {
+        bool committed = result.Commit.Length > 0;
+        if (!Git.HasRemote(repoPath))
+        {
+            if (committed) { result.NoRemote = true; emit("Not connected to GitHub; commit kept locally."); }
+            return true;
+        }
+        var waiting = Git.UnpushedCommits(repoPath);
+        if (waiting == 0) return true;   // GitHub already has everything
+        var earlier = committed ? waiting - 1 : waiting;
+        if (earlier > 0)
+            emit($"{earlier} earlier save{(earlier == 1 ? "" : "s")} did not reach GitHub yet; pushing {(committed ? "them with this one" : (earlier == 1 ? "it" : "them"))} now.");
+        emit("Pushing to GitHub...");
+        var push = PushWithRetry(repoPath, emit);
+        if (!push.Ok)
+        {
+            emit((offline || IsConnectionProblem(push.Output)
+                    ? "ERROR: Could not reach GitHub. Your solution is saved and committed on this PC; it goes up with your next save (any problem):\n"
+                    : "ERROR: git push failed (your commit is saved locally; it goes up with your next save):\n") + push.Output);
+            return false;
+        }
+        result.Pushed = true;
+        result.PushedEarlier = earlier;
+        emit(earlier > 0 ? $"Pushed to GitHub (including {earlier} earlier save{(earlier == 1 ? "" : "s")})." : "Pushed to GitHub.");
+        return true;
     }
 
     // ------------------------------------------------------------------ editing saved files
@@ -204,7 +282,7 @@ public static class Saver
         var name = Path.GetFileNameWithoutExtension(relPath);
         var c = Git.Run(repoPath, "commit", "-q", "-m", (starred ? "Star " : "Unstar ") + name);
         if (!c.Ok) return (false, false, "git commit failed: " + c.Output);
-        var pushed = push && Git.HasRemote(repoPath) && Git.Run(repoPath, "push", "-q").Ok;
+        var pushed = push && Git.HasRemote(repoPath) && PushWithRetry(repoPath).Ok;
         return (true, pushed, pushed ? "Committed and pushed." : "Committed.");
     }
 
@@ -215,13 +293,17 @@ public static class Saver
         var paths = Indexes.Update(repoPath);
         if (Git.RepoFolderKind(repoPath) != RepoKind.Repo) { lines.Add("Indexes rebuilt (the folder is not a git repo)."); return lines; }
         Git.Run(repoPath, new[] { "add", "--" }.Concat(paths));
-        if (Git.Run(repoPath, "diff", "--cached", "--quiet").Ok) { lines.Add("Indexes are already up to date."); return lines; }
-        var c = Git.Run(repoPath, "commit", "-q", "-m", "Rebuild solution indexes");
-        if (!c.Ok) { lines.Add("ERROR: git commit failed: " + c.Output); return lines; }
-        lines.Add("Committed: Rebuild solution indexes");
-        if (push && Git.HasRemote(repoPath))
+        if (Git.Run(repoPath, "diff", "--cached", "--quiet").Ok) lines.Add("Indexes are already up to date.");
+        else
         {
-            var p = Git.Run(repoPath, "push");
+            var c = Git.Run(repoPath, "commit", "-q", "-m", "Rebuild solution indexes");
+            if (!c.Ok) { lines.Add("ERROR: git commit failed: " + c.Output); return lines; }
+            lines.Add("Committed: Rebuild solution indexes");
+        }
+        // also sends earlier saves that did not reach GitHub
+        if (push && Git.HasRemote(repoPath) && Git.UnpushedCommits(repoPath) > 0)
+        {
+            var p = PushWithRetry(repoPath);
             lines.Add(p.Ok ? "Pushed." : "Push failed: " + p.Output);
         }
         return lines;

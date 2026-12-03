@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.2.1 - 2026-12-03
+
+- **Saves that did not reach GitHub are pushed next time**: if a push failed (for example the internet
+  dropped for a moment), the solution was committed on your PC but saving the same problem again only
+  said "nothing new to commit" and never pushed it. Now every save (quick save or the window) first
+  sends any earlier saves that are still waiting, even when there is nothing new, and tells you so.
+- **A short connection drop no longer fails the save**: pulling and pushing are tried again after a few
+  seconds. If GitHub still cannot be reached, the solution is saved and committed on your PC, and it goes
+  up with your next save. Wrong sign-in or a missing repo is reported at once (no waiting).
+- If GitHub has commits your PC does not have yet (pushed from another PC), the push pulls them first
+  instead of failing.
+- Solved problems > Rebuild index also pushes saves that are still waiting.
+
 ## 3.2.0 - 2026-12-02
 
 - **Quick save shows its progress**: pressing Ctrl+Alt+Shift+F (or Quick save in the tray menu) opens a

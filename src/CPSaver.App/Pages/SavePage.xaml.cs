@@ -313,8 +313,11 @@ public partial class SavePage : Page
             LogExpander.IsExpanded = true;
             return;
         }
-        var msg = result.Commit.Length == 0 ? $"Already saved: {result.RelPath} has the same code."
-            : $"{(result.IsUpdate ? "Updated" : "Saved")} {result.RelPath}" + (result.Pushed ? " and pushed to GitHub." : result.NoRemote ? " (on this PC; not connected to GitHub)." : ".");
+        var msg = result.Commit.Length == 0
+            ? $"Already saved: {result.RelPath} has the same code." + (result.Pushed ? $" Pushed {QuickSave.Saves(result.PushedEarlier)} that had not reached GitHub yet." : "")
+            : $"{(result.IsUpdate ? "Updated" : "Saved")} {result.RelPath}"
+              + (result.Pushed ? (result.PushedEarlier > 0 ? $" and pushed to GitHub (with {QuickSave.Saves(result.PushedEarlier)} that had not reached it yet)." : " and pushed to GitHub.")
+                 : result.NoRemote ? " (on this PC; not connected to GitHub)." : ".");
         if (Cfg.ResetAfterSave)
         {
             try { Templates.ResetPracticeFile(_practice, Cfg); msg += $" {Path.GetFileName(_practice)} reset to the template."; }

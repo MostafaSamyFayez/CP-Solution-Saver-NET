@@ -60,12 +60,16 @@ New config keys in 3.0: `Theme`, `StartWithWindows`, `KeepLegacyVersion`.
 ### Saving, step by step (`Saver.Save`)
 
 1. Checks: link and name present, git installed; an empty folder becomes a repo; git knows your name/email.
-2. Pull (`--rebase --autostash`) when push is on and the branch has an upstream.
+2. Pull (`--rebase --autostash`) when push is on and the branch has an upstream. A connection problem
+   is tried again (`Saver.RetryDelays`, 5 s then 15 s); still offline -> save and commit locally anyway.
 3. Same problem (same `ProblemKey`) in the same language saved before -> update that file (keep its
    first date, star, hand-chosen level and link spelling), or `_v2` with "keep both".
-4. Write the file; update README + indexes; `git add`; nothing staged -> "no changes".
-5. Commit `Add|Update <Platform> <Id> - <Name>` (+ difficulty, topics, link in the body); push
-   (or "not connected to GitHub; kept locally").
+4. Write the file; update README + indexes; `git add`; nothing staged -> "no changes" (but still step 6).
+5. Commit `Add|Update <Platform> <Id> - <Name>` (+ difficulty, topics, link in the body).
+6. Push when `Git.UnpushedCommits` > 0, so commits whose push failed earlier go up with the next save,
+   even one with no changes (`SaveResult.PushedEarlier`). `Saver.PushWithRetry` tries again after a
+   connection problem and pulls first when GitHub rejects the push; sign-in errors are not retried.
+   No remote -> "not connected to GitHub; kept locally".
 
 ## App (src/CPSaver.App)
 

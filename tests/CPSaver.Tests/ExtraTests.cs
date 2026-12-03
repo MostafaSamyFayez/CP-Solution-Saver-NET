@@ -133,5 +133,104 @@ public static class ExtraTests
             var readme = File.ReadAllText(Path.Combine(repo, "README.md"));
             Check("README lists the time", readme.Contains("2026-12-02 18:00"));
         });
+
+        Run("20 A push that failed goes up with the next save", () => PushRetryTests(tmp));
+    }
+
+    private static void PushRetryTests(string tmp)
+    {
+        var remote = Path.Combine(tmp, "push-remote.git");
+        var repo = Path.Combine(tmp, "push-repo");
+        Git(tmp, "init", "-q", "--bare", remote);
+        Git(tmp, "clone", "-q", remote, repo);
+        Git(repo, "config", "user.email", "test@example.com"); Git(repo, "config", "user.name", "tester");
+        Git(repo, "symbolic-ref", "HEAD", "refs/heads/main");
+        File.WriteAllText(Path.Combine(repo, "README.md"), "# Solutions\n");
+        Git(repo, "add", "-A"); Git(repo, "commit", "-q", "-m", "init"); Git(repo, "push", "-q", "-u", "origin", "main");
+
+        const string Offline = "https://127.0.0.1:9/nobody-home.git";   // nothing answers: like having no internet
+        void GoOffline() => Git(repo, "remote", "set-url", "origin", Offline);
+        void GoOnline() => Git(repo, "remote", "set-url", "origin", remote);
+        string RemoteTop() => Git(remote, "log", "-1", "--format=%s", "main");
+        static string Code(string id, string name) =>
+            $"/*\n * Problem Name: {name}\n * Problem Link: https://codeforces.com/problemset/problem/{id[..^1]}/{id[^1]}\n */\nint main(){{}}\n";
+        SaveResult Save(string code) => Saver.Save(SolutionInfo.FromCode(code, ".cpp"), repo, new SaveOptions { Push = true, UpdateIndexes = true });
+
+        var oldDelays = Saver.RetryDelays;
+        Saver.RetryDelays = new[] { TimeSpan.Zero };   // try twice, without waiting
+        try
+        {
+            Check("a dropped connection is worth trying again",
+                Saver.IsConnectionProblem("fatal: unable to access 'https://github.com/a/b.git/': Could not resolve host: github.com")
+                && Saver.IsConnectionProblem("error: RPC failed; curl 56 Recv failure: Connection was reset"));
+            Check("a refused sign-in is not tried again",
+                !Saver.IsConnectionProblem("fatal: unable to access 'https://github.com/a/b.git/': The requested URL returned error: 403")
+                && !Saver.IsConnectionProblem("remote: Repository not found.\nfatal: repository 'https://github.com/a/b.git/' not found"));
+
+            // the bug: save offline (commit made, push fails), then save the same code again online
+            GoOffline();
+            var r1 = Save(Code("4A", "Watermelon"));
+            var log1 = string.Join("\n", r1.Log);
+            Check("offline save: committed on this PC, reported as not pushed", !r1.Success && r1.Commit.Length > 0 && !r1.Pushed, log1);
+            Check("offline save: pull and push were tried again", log1.Contains("trying again"), log1);
+            Check("offline save: the message says it goes up with the next save", r1.Error.Contains("next save"), r1.Error);
+            Check("offline save: the file is written", File.Exists(Path.Combine(repo, "Codeforces/4A_Watermelon.cpp")));
+            Equal("offline save: GitHub does not have it yet", "init", RemoteTop());
+            Equal("one commit waiting", 1, CPSaver.Core.Git.UnpushedCommits(repo));
+
+            GoOnline();
+            var r2 = Save(Code("4A", "Watermelon"));
+            Check("same code again: nothing new to commit, but the waiting commit is pushed",
+                r2.Success && r2.Commit.Length == 0 && r2.Pushed && r2.PushedEarlier == 1, string.Join(" / ", r2.Log));
+            Equal("GitHub now has the save", "Add Codeforces 4A - Watermelon", RemoteTop());
+            Equal("nothing waiting", 0, CPSaver.Core.Git.UnpushedCommits(repo));
+            var r3 = Save(Code("4A", "Watermelon"));
+            Check("same code a third time: nothing to push", r3.Success && r3.Commit.Length == 0 && !r3.Pushed, string.Join(" / ", r3.Log));
+
+            // two offline saves go up with the next new save
+            GoOffline();
+            Save(Code("1A", "Theatre Square"));
+            Save(Code("71A", "Way Too Long Words"));
+            Equal("two commits waiting", 2, CPSaver.Core.Git.UnpushedCommits(repo));
+            GoOnline();
+            var r4 = Save(Code("231A", "Team"));
+            Check("next save pushes itself and the two earlier ones", r4.Success && r4.Pushed && r4.PushedEarlier == 2, string.Join(" / ", r4.Log));
+            Check("GitHub has all three", Git(remote, "log", "-3", "--format=%s", "main").Contains("Theatre Square") && RemoteTop() == "Add Codeforces 231A - Team");
+
+            // GitHub has a commit this PC has not seen (pushed from another PC): pull, then push
+            var other = Path.Combine(tmp, "push-other");
+            Git(tmp, "clone", "-q", "-b", "main", remote, other);
+            Git(other, "config", "user.email", "o@example.com"); Git(other, "config", "user.name", "other");
+            File.WriteAllText(Path.Combine(other, "notes.txt"), "from the laptop\n");
+            Git(other, "add", "-A"); Git(other, "commit", "-q", "-m", "laptop commit"); Git(other, "push", "-q");
+            File.WriteAllText(Path.Combine(repo, "pc.txt"), "from the PC\n");   // (an empty commit would be dropped by the rebase)
+            Git(repo, "add", "pc.txt"); Git(repo, "commit", "-q", "-m", "pc commit");
+            var p = Saver.PushWithRetry(repo);
+            Check("rejected push: pulls first, then pushes", p.Ok && RemoteTop() == "pc commit" && File.Exists(Path.Combine(repo, "notes.txt")),
+                $"ok={p.Ok} top={RemoteTop()} notes={File.Exists(Path.Combine(repo, "notes.txt"))} {p.Output}");
+
+            // Solved problems > Rebuild index also sends waiting commits
+            GoOffline();
+            Save(Code("158A", "Next Round"));
+            GoOnline();
+            var lines = Saver.RebuildIndexes(repo, push: true);
+            Check("rebuild index pushes a waiting save", lines.Contains("Pushed.") && Git(remote, "log", "-2", "--format=%s", "main").Contains("Next Round"), string.Join(" / ", lines));
+
+            // quick save: the second press after a failed push says what it pushed
+            var main = Path.Combine(tmp, "push-main.cpp");
+            File.WriteAllText(main, Code("282A", "Bit++"));
+            var cfg = new AppConfig { RepoPath = repo, ResetAfterSave = false, AutoFetch = false };
+            cfg.PracticeFiles.Add(main);
+            GoOffline();
+            var q1 = QuickSave.RunAsync(cfg).GetAwaiter().GetResult();
+            Check("quick save offline: failed, saved on this PC", !q1.Success && string.Join(" ", q1.Summary).Contains("next save"), string.Join(" / ", q1.Summary));
+            GoOnline();
+            var q2 = QuickSave.RunAsync(cfg).GetAwaiter().GetResult();
+            var s2 = string.Join(" ", q2.Summary);
+            Check("quick save again: already saved, and the earlier save is pushed",
+                q2.Success && q2.Title.StartsWith("Already saved") && s2.Contains("Pushed 1 earlier save"), q2.Title + " / " + s2);
+            Equal("GitHub has the quick save", "Add Codeforces 282A - Bit++", RemoteTop());
+        }
+        finally { Saver.RetryDelays = oldDelays; }
     }
 }

@@ -131,6 +131,17 @@ public static class Git
 
     public static bool HasUpstream(string repo) => Run(repo, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}").Ok;
 
+    /// <summary>
+    /// Commits on this branch that are not on GitHub yet (as far as git knows from the last pull or
+    /// push): for example a save whose push failed. 0 when there are no commits at all.
+    /// </summary>
+    public static int UnpushedCommits(string repo)
+    {
+        if (!Run(repo, "rev-parse", "--verify", "-q", "HEAD").Ok) return 0;
+        var r = Run(repo, "rev-list", "--count", "HEAD", "--not", "--remotes");
+        return r.Ok && int.TryParse(r.Output.Trim(), out var n) ? n : 0;
+    }
+
     /// <summary>The GitHub (or other) web address of the repo, or null when it has no web remote.</summary>
     public static string? RepoWebUrl(string repo)
     {
